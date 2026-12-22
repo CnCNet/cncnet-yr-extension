@@ -44,6 +44,8 @@
 
 namespace Perf
 {
+	namespace EmptyCells { void Apply(); }
+
 	// A Syringe hook as a DLL lists it in its hook table: where, how many bytes, whose and which.
 	struct KnownHook { DWORD Address; DWORD Length; const wchar_t* Module; const char* Name; };
 

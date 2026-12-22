@@ -119,3 +119,12 @@ bool Perf::HookListed(const wchar_t* module, DWORD address, DWORD length, const 
 
 	return listed;
 }
+
+// After every DLL has placed its hooks and patches, so that the takeovers see the ones in the code they
+// replace.
+DEFINE_HOOK(0x6BD7CB, WinMain_PerfPatches, 0x5)
+{
+	Perf::EmptyCells::Apply();
+
+	return 0;
+}
