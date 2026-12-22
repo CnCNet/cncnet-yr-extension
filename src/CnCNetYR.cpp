@@ -1,0 +1,38 @@
+#include "CnCNetYR.h"
+#include "CnCNetYR.version.h"
+
+#include <Utilities/Debug.h>
+#include <Utilities/Macro.h>
+#include <Utilities/Patch.h>
+
+HMODULE CnCNetYR::hInstance = nullptr;
+
+void CnCNetYR::ExeRun()
+{
+	Patch::ApplyStatic();
+}
+
+BOOL APIENTRY DllMain(HMODULE hModule, DWORD dwReason, LPVOID lpReserved)
+{
+	if (dwReason == DLL_PROCESS_ATTACH)
+		CnCNetYR::hInstance = hModule;
+
+	return TRUE;
+}
+
+// Other extension DLLs hook these addresses too. Syringe calls every DLL's hook in turn as long
+// as each one returns 0, so these must always return 0.
+
+DEFINE_HOOK(0x7CD810, ExeRun, 0x9)
+{
+	CnCNetYR::ExeRun();
+
+	return 0;
+}
+
+DEFINE_HOOK(0x52F639, LogStartupMessages, 0x5)
+{
+	Debug::Log("Initialized " PRODUCT_NAME " " PRODUCT_VERSION "\n");
+
+	return 0;
+}

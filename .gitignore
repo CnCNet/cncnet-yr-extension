@@ -1,0 +1,15 @@
+# Build output
+Debug/
+Nightly/
+Release/
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.vcxproj.filters
+*.aps
+*.sdf
+*.suo
+
+# Visual Studio Code
+.vscode/

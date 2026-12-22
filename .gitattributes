@@ -1,0 +1,7 @@
+*            text eol=crlf
+
+*.gif        -text
+*.ico        -text
+*.jpg        -text
+*.png        -text
+*.exe        -text
