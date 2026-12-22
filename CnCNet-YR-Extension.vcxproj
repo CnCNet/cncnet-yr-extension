@@ -23,6 +23,7 @@
     <ClCompile Include="src\CnCNetYRExtension.cpp" />
     <!-- src\Ext -->
     <ClCompile Include="src\Ext\Foot\Hooks.ApproachTargetBridge.cpp" />
+    <ClCompile Include="src\Ext\Foot\Hooks.ClickDestination.cpp" />
     <ClCompile Include="src\Ext\House\Hooks.AIEnemySelection.cpp" />
     <ClCompile Include="src\Ext\Rules\Hooks.AIDifficultyLists.cpp" />
     <ClCompile Include="src\Ext\Unit\Hooks.StuckCheckHeadOn.cpp" />
