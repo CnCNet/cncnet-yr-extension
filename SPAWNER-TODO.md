@@ -61,3 +61,4 @@ These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, 
 - [ ] `src/Perf/Perf.Detach.cpp`: only the objects that care are told when an object goes away.
 - [ ] `src/Perf/Perf.AStar.cpp`: faster route search.
 - [ ] `src/Perf/Perf.ThreatAllies.cpp`: allies are judged once per target search.
+- [ ] `src/Perf/Perf.Blitters.cpp`: faster blitters.

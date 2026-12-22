@@ -58,6 +58,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Only the objects that care are told when an object goes away (`src/Perf/Perf.Detach.cpp`)
   - Faster route search (`src/Perf/Perf.AStar.cpp`)
   - Allies are judged once per target search (`src/Perf/Perf.ThreatAllies.cpp`)
+  - Faster blitters (`src/Perf/Perf.Blitters.cpp`), which also reproduce the translucency fix by Apollo in Phobos
 
 ## Code and files the project started with
 
