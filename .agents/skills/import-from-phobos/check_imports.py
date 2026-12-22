@@ -276,7 +276,7 @@ def main():
         # With an unreadable import the list would come out too short.
         if not problems and credits_page(imports) != CREDITS.read_text(encoding="utf-8"):
             if options.credits:
-                CREDITS.write_text(credits_page(imports), encoding="utf-8")
+                CREDITS.write_bytes(credits_page(imports).replace("\n", "\r\n").encode("utf-8"))
                 print("Updated CREDITS.md")
             else:
                 problems.append("CREDITS.md: differs from the credits of the imports, run check_imports.py --credits")
