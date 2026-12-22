@@ -56,6 +56,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Target search skips empty cells (`src/Perf/Perf.EmptyCells.cpp`)
   - Weapon slots are read directly (`src/Perf/Perf.Weapons.cpp`)
   - Only the objects that care are told when an object goes away (`src/Perf/Perf.Detach.cpp`)
+  - Faster route search (`src/Perf/Perf.AStar.cpp`)
 
 ## Code and files the project started with
 
