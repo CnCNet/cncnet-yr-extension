@@ -25,3 +25,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.WaveDrawing.cpp`, the eight patches: no crash when a sonic wave is drawn near the top of the screen. Now in `src/PhobosImports/SonicWaveMargin.cpp`.
 - [ ] `Bugfixes.WaveDrawing.cpp`, the hook 0x63F080: no crash when the firer of a wave is right above or below its target. Now in `src/PhobosImports/WavePolygonOverflow.cpp`.
 - [ ] `Bugfixes.MinerOreDepleted.cpp`, the jump: every miner next to its refinery goes back to work, not only Chrono Miners. Now in `src/PhobosImports/MinersReturnFromGuard.cpp`.
+- [ ] `Bugfixes.MinerOreDepleted.cpp`, the hook 0x73EEA6: miners keep looking for ore when their field runs out. Now in `src/PhobosImports/MinersKeepHarvesting.cpp`.

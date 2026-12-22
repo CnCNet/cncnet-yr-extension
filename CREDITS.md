@@ -11,6 +11,7 @@ Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used 
 - **A parasite that is on the map no longer moves with its victim** ([source](https://github.com/Phobos-developers/Phobos/pull/2140)) - NetsuNegi, Noble Fish
 - **Aircraft that are shot down outside the map finish crashing** ([source](https://github.com/Phobos-developers/Phobos/pull/2149)) - RAZER, TaranDahl
 - **Every miner next to its refinery goes back to work, not only Chrono Miners** ([source](https://github.com/Phobos-developers/Phobos/pull/2156)) - TaranDahl
+- **Miners keep looking for ore when their field runs out** ([source](https://github.com/Phobos-developers/Phobos/pull/2157)) - TaranDahl
 - **No crash when a sonic wave is drawn near the top of the screen** ([source](https://github.com/Phobos-developers/Phobos/pull/2474)) - JerryDing07, NetsuNegi
 - **No crash when the firer of a wave is right above or below its target** ([source](https://github.com/Phobos-developers/Phobos/pull/2476)) - JerryDing07
 - **The mouse cursor moves more than 60 times a second** ([source](https://github.com/Phobos-developers/Phobos/pull/1758)) - Fridge
