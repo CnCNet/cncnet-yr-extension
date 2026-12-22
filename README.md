@@ -77,7 +77,7 @@ The [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-packag
 
 ### Code from the CnCNet Spawner
 
-CnCNet's own build of the Spawner has fixes and speed-ups that the public version lacks. Those that do not depend on the Spawner move here. [SPAWNER-TODO.md](SPAWNER-TODO.md) lists what the Spawner can drop in return, and [AGENTS.md](AGENTS.md#code-from-the-spawner) has the rules.
+CnCNet's own build of the Spawner has fixes and features that the public version lacks. Some of those that do not depend on the Spawner move here. [SPAWNER-TODO.md](SPAWNER-TODO.md) lists what the Spawner can drop in return, and [AGENTS.md](AGENTS.md#code-from-the-spawner) has the rules.
 
 Credits
 -------

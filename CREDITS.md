@@ -24,7 +24,6 @@ Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used 
 - **Sell events for units that cannot be sold are ignored** ([source](https://github.com/Phobos-developers/Phobos/pull/2109)) - RAZER, Starkku, Noble Fish
 - **Spawned, enslaved and berserk units ignore the orders of their player** ([source](https://github.com/Phobos-developers/Phobos/pull/2311)) - TaranDahl, Noble Fish
 - **The mouse cursor moves more than 60 times a second** ([source](https://github.com/Phobos-developers/Phobos/pull/1758)) - Fridge
-- **The voxel cache holds 128 MB instead of 4 MB** ([source](https://github.com/Phobos-developers/Phobos/commit/4038de41c9518c97da25ac73abab91be2a20a9fe)) - Ollerus (Coronia), CrimRecya
 - **Units stop firing at a wall that was destroyed indirectly** ([source](https://github.com/Phobos-developers/Phobos/pull/1861)) - NetsuNegi, Noble Fish
 - **Units that change their owner inside a tunnel no longer get stuck** ([source](https://github.com/Phobos-developers/Phobos/pull/2238)) - NetsuNegi
 
@@ -34,7 +33,7 @@ This list is filled by `check_imports.py --credits` from the comments in `src/Ph
 
 ## Code from the CnCNet Spawner
 
-Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-build`](https://github.com/11EJDE11/yrpp-spawner/tree/yr-build) of 11EJDE11/yrpp-spawner, licensed under the GPL v3 or later, Copyright (C) 2026-present CnCNet:
+Fixes and features from CnCNet's own build of the Spawner, the branch [`yr-build`](https://github.com/11EJDE11/yrpp-spawner/tree/yr-build) of 11EJDE11/yrpp-spawner, licensed under the GPL v3 or later, Copyright (C) 2026-present CnCNet:
 
 - **RAZER**:
   - The check for the spots that trees take (`src/PhobosImports/TreeCellInfantryOwner.cpp`)
@@ -52,22 +51,6 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Units without planned orders leave the list of route owners (`src/Misc/PlanningRouteOwners.cpp`)
   - A group acts on a click when the unit chosen to speak for it cannot (`src/Misc/GroupCellAction.cpp`)
   - Freed slaves go to whoever destroyed their Slave Miner (`src/Misc/FreedSlavesOwner.cpp`)
-  - Checks for the hooks of other DLLs (`src/Perf/Perf.cpp`)
-  - Target search skips empty cells (`src/Perf/Perf.EmptyCells.cpp`)
-  - Weapon slots are read directly (`src/Perf/Perf.Weapons.cpp`)
-  - Only the objects that care are told when an object goes away (`src/Perf/Perf.Detach.cpp`)
-  - Faster route search (`src/Perf/Perf.AStar.cpp`)
-  - Allies are judged once per target search (`src/Perf/Perf.ThreatAllies.cpp`)
-  - Faster blitters (`src/Perf/Perf.Blitters.cpp`), which also reproduce the translucency fix by Apollo in Phobos
-  - Faster translucent rectangles (`src/Perf/Perf.FillRectTrans.cpp`)
-  - Faster health pips (`src/Perf/Perf.HealthPips.cpp`)
-  - Only the lit area is redrawn when a light changes (`src/Perf/Perf.LightRedraw.cpp`)
-  - Tile drawers are kept when a trigger changes the lighting (`src/Perf/Perf.LightRetint.cpp`)
-  - Faster spotlights (`src/Perf/Perf.Spotlight.cpp`)
-  - Faster terrain tiles (`src/Perf/Perf.TileBlit.cpp`)
-  - Faster masked shadows (`src/Perf/Perf.VoxelShadowMask.cpp`)
-  - Shadows of airborne vehicles stay cached (`src/Perf/Perf.VoxelShadowCache.cpp`)
-  - The depth of a unit is worked out once per frame (`src/Perf/Perf.ZAdjust.cpp`)
   - `ChronoHarvDetourDistance` (`src/Ext/Unit/Hooks.ChronoHarvDetour.cpp`)
   - Blocked building placements are refused on the click (`src/Misc/PlacementCheck.cpp`)
 

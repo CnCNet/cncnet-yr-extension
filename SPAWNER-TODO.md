@@ -13,7 +13,7 @@ The features below moved here from the spawner that players get, the branch [`yr
 3. Build the hardened configuration `Release-CnCNetYR-Hardened`, because the other ones leave out code that players get.
 4. When the client package ships that spawner, delete the entry here and the `TODO(spawner-copy)` line of its file.
 
-Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGENTS.md#code-from-the-spawner).
+What is not on this list stays in the spawner, see [AGENTS.md](AGENTS.md#code-from-the-spawner).
 
 ## Imports from Phobos
 
@@ -27,7 +27,6 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.MinerOreDepleted.cpp`, the jump: every miner next to its refinery goes back to work, not only Chrono Miners. Now in `src/PhobosImports/MinersReturnFromGuard.cpp`.
 - [ ] `Bugfixes.MinerOreDepleted.cpp`, the hook 0x73EEA6: miners keep looking for ore when their field runs out. Now in `src/PhobosImports/MinersKeepHarvesting.cpp`.
 - [ ] `Bugfixes.SellOnWall.cpp`, the hook 0x692AD6: no sell cursor for a vehicle that overlaps a wall. Now in `src/PhobosImports/SellWallCursor.cpp`.
-- [ ] `src/Perf/Perf.VoxelShadowCache.cpp`, the patch 0x40F271 at the end: the voxel cache holds 128 MB instead of 4 MB. Now in `src/PhobosImports/VoxelCacheSize.cpp`.
 - [ ] `Bugfixes.AIEnemySelection.cpp`, the hook 0x4FD616: AI players without an enemy no longer pick an ally. Now in `src/PhobosImports/AIAngerOnAllies.cpp`.
 - [ ] `Bugfixes.SpawnedCommands.cpp`: spawned, enslaved and berserk units ignore the orders of their player. Now in `src/PhobosImports/EventControllability.cpp`.
 - [ ] `Observers.Visibility.cpp`, the last hook (0x438D44) with its comment: observers see the Crazy Ivan bombs of all players. Now in `src/PhobosImports/ObserverBombVisibility.cpp`.
@@ -50,27 +49,6 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.PlanningMode.cpp`, the hook 0x636CCC: units without planned orders leave the list of route owners. Now in `src/Misc/PlanningRouteOwners.cpp`.
 - [ ] `Bugfixes.GroupCellAction.cpp`: a group acts on a click when the unit chosen to speak for it cannot. Now in `src/Misc/GroupCellAction.cpp`.
 - [ ] `Bugfixes.FreedSlavesOwner.cpp`: freed slaves go to whoever destroyed their Slave Miner. Now in `src/Misc/FreedSlavesOwner.cpp`.
-
-## Speed-ups
-
-These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, `Detach`, `AStar` and `ThreatAllies`: delete their lines in `Perf.cpp` and `Perf.h` together with the file. When the public spawner gets one of the speed-ups, delete the file here instead.
-
-- [ ] `src/Perf/Perf.cpp` and `src/Perf/Perf.h`, except what starts `Perf.MapRevealer.cpp` and `ShroudTracker`: checks for the hooks of other DLLs. Do this last. `Perf.MapRevealer.cpp` stays in the spawner, because the spectator and replay views need it, and so does `Perf.CellShadow.cpp`, which the public spawner has too.
-- [ ] `src/Perf/Perf.EmptyCells.cpp`: target search skips empty cells.
-- [ ] `src/Perf/Perf.Weapons.cpp`: weapon slots are read directly.
-- [ ] `src/Perf/Perf.Detach.cpp`: only the objects that care are told when an object goes away.
-- [ ] `src/Perf/Perf.AStar.cpp`: faster route search.
-- [ ] `src/Perf/Perf.ThreatAllies.cpp`: allies are judged once per target search.
-- [ ] `src/Perf/Perf.Blitters.cpp`: faster blitters.
-- [ ] `src/Perf/Perf.FillRectTrans.cpp`: faster translucent rectangles.
-- [ ] `src/Perf/Perf.HealthPips.cpp`: faster health pips.
-- [ ] `src/Perf/Perf.LightRedraw.cpp`: only the lit area is redrawn when a light changes.
-- [ ] `src/Perf/Perf.LightRetint.cpp`: tile drawers are kept when a trigger changes the lighting.
-- [ ] `src/Perf/Perf.Spotlight.cpp`: faster spotlights.
-- [ ] `src/Perf/Perf.TileBlit.cpp`: faster terrain tiles.
-- [ ] `src/Perf/Perf.VoxelShadowMask.cpp`: faster masked shadows. The public spawner has an open pull request with the same code, number 127. If it is merged, delete the file here instead.
-- [ ] `src/Perf/Perf.VoxelShadowCache.cpp`, the hook 0x73C459: shadows of airborne vehicles stay cached.
-- [ ] `src/Perf/Perf.ZAdjust.cpp`: the depth of a unit is worked out once per frame.
 
 ## Features
 

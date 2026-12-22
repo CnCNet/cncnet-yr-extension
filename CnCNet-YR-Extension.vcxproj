@@ -36,23 +36,6 @@
     <ClCompile Include="src\Misc\GroupCellAction.cpp" />
     <ClCompile Include="src\Misc\PlacementCheck.cpp" />
     <ClCompile Include="src\Misc\PlanningRouteOwners.cpp" />
-    <!-- src\Perf -->
-    <ClCompile Include="src\Perf\Perf.AStar.cpp" />
-    <ClCompile Include="src\Perf\Perf.Blitters.cpp" />
-    <ClCompile Include="src\Perf\Perf.Detach.cpp" />
-    <ClCompile Include="src\Perf\Perf.EmptyCells.cpp" />
-    <ClCompile Include="src\Perf\Perf.FillRectTrans.cpp" />
-    <ClCompile Include="src\Perf\Perf.HealthPips.cpp" />
-    <ClCompile Include="src\Perf\Perf.LightRedraw.cpp" />
-    <ClCompile Include="src\Perf\Perf.LightRetint.cpp" />
-    <ClCompile Include="src\Perf\Perf.Spotlight.cpp" />
-    <ClCompile Include="src\Perf\Perf.ThreatAllies.cpp" />
-    <ClCompile Include="src\Perf\Perf.TileBlit.cpp" />
-    <ClCompile Include="src\Perf\Perf.VoxelShadowCache.cpp" />
-    <ClCompile Include="src\Perf\Perf.VoxelShadowMask.cpp" />
-    <ClCompile Include="src\Perf\Perf.Weapons.cpp" />
-    <ClCompile Include="src\Perf\Perf.ZAdjust.cpp" />
-    <ClCompile Include="src\Perf\Perf.cpp" />
     <!-- src\PhobosImports -->
     <ClCompile Include="src\PhobosImports\AIAngerOnAllies.cpp" />
     <ClCompile Include="src\PhobosImports\ChronoshiftNoFreeCell.cpp" />
@@ -70,7 +53,6 @@
     <ClCompile Include="src\PhobosImports\TreeCellInfantryOwner.cpp" />
     <ClCompile Include="src\PhobosImports\TreeDisguiseInsignia.cpp" />
     <ClCompile Include="src\PhobosImports\TunnelOwnerChange.cpp" />
-    <ClCompile Include="src\PhobosImports\VoxelCacheSize.cpp" />
     <ClCompile Include="src\PhobosImports\WallUntargetable.cpp" />
     <ClCompile Include="src\PhobosImports\WavePolygonOverflow.cpp" />
     <!-- src\Utilities -->
@@ -82,8 +64,6 @@
     <!-- src -->
     <ClInclude Include="src\CnCNetYRExtension.h" />
     <ClInclude Include="src\CnCNetYRExtension.version.h" />
-    <!-- src\Perf -->
-    <ClInclude Include="src\Perf\Perf.h" />
     <!-- src\Utilities -->
     <ClInclude Include="src\Utilities\Debug.h" />
     <ClInclude Include="src\Utilities\Macro.h" />

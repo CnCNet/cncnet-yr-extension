@@ -13,7 +13,7 @@ All of these must be true:
 
 - The code is merged in [Phobos-developers/Phobos](https://github.com/Phobos-developers/Phobos). Open pull requests, forks and other projects do not count.
 - The Phobos in the client package does not have the feature. `python .agents/skills/import-from-phobos/check_imports.py` prints that version. Look at the Phobos source and changelog of that version, not only at the newest documentation. Get it with `git -C ../Phobos fetch --no-tags https://github.com/Phobos-developers/Phobos tag v0.4.0.2` and read files with `git -C ../Phobos show v0.4.0.2:<path>`, both with the number that the script prints.
-- The CnCNet Spawner in the client package does not have it either. It contains some fixes from newer Phobos versions. An import may take the place of such a fix: then add the `TODO(spawner-copy)` line and the entry in [SPAWNER-TODO.md](../../../SPAWNER-TODO.md), see [Code from the spawner](../../../AGENTS.md#code-from-the-spawner).
+- The CnCNet Spawner in the client package does not have it either. It contains some fixes from newer Phobos versions. With the agreement of the maintainer, an import may take the place of such a fix: then add the `TODO(spawner-copy)` line and the entry in [SPAWNER-TODO.md](../../../SPAWNER-TODO.md), see [Code from the spawner](../../../AGENTS.md#code-from-the-spawner).
 - The feature only adds code. The Phobos in the client package keeps running next to the import, so a change that edits or removes one of its hooks or patches usually has no effect, or both versions run. Ask the maintainer about those.
 - The feature does not need so much of Phobos around it that half of Phobos comes along. If it does, ask the maintainer first.
 
