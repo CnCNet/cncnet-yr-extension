@@ -39,6 +39,7 @@
     <ClCompile Include="src\Perf\Perf.Blitters.cpp" />
     <ClCompile Include="src\Perf\Perf.Detach.cpp" />
     <ClCompile Include="src\Perf\Perf.EmptyCells.cpp" />
+    <ClCompile Include="src\Perf\Perf.FillRectTrans.cpp" />
     <ClCompile Include="src\Perf\Perf.ThreatAllies.cpp" />
     <ClCompile Include="src\Perf\Perf.Weapons.cpp" />
     <ClCompile Include="src\Perf\Perf.cpp" />

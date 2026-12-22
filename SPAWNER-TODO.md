@@ -62,3 +62,4 @@ These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, 
 - [ ] `src/Perf/Perf.AStar.cpp`: faster route search.
 - [ ] `src/Perf/Perf.ThreatAllies.cpp`: allies are judged once per target search.
 - [ ] `src/Perf/Perf.Blitters.cpp`: faster blitters.
+- [ ] `src/Perf/Perf.FillRectTrans.cpp`: faster translucent rectangles.

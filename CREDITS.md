@@ -59,6 +59,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Faster route search (`src/Perf/Perf.AStar.cpp`)
   - Allies are judged once per target search (`src/Perf/Perf.ThreatAllies.cpp`)
   - Faster blitters (`src/Perf/Perf.Blitters.cpp`), which also reproduce the translucency fix by Apollo in Phobos
+  - Faster translucent rectangles (`src/Perf/Perf.FillRectTrans.cpp`)
 
 ## Code and files the project started with
 
