@@ -25,6 +25,7 @@
     <ClCompile Include="src\Ext\House\Hooks.AIEnemySelection.cpp" />
     <ClCompile Include="src\Ext\Rules\Hooks.AIDifficultyLists.cpp" />
     <ClCompile Include="src\Ext\Unit\Hooks.StuckCheckHeadOn.cpp" />
+    <ClCompile Include="src\Ext\Unit\Hooks.WarFactoryTether.cpp" />
     <!-- src\PhobosImports -->
     <ClCompile Include="src\PhobosImports\AIAngerOnAllies.cpp" />
     <ClCompile Include="src\PhobosImports\ChronoshiftNoFreeCell.cpp" />
