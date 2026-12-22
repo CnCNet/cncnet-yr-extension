@@ -25,7 +25,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "check-hooks"))
 
 import check_hooks  # noqa: E402
 import find_credits  # noqa: E402
-from check_hooks import IMPORTS, KNOWN, ROOT, SOURCE_FILES, UPSTREAM_PHOBOS, Unreadable  # noqa: E402
+from check_hooks import (IMPORTS, KNOWN, ROOT, SOURCE_FILES, SPAWNER_COPY, UPSTREAM_PHOBOS,  # noqa: E402
+                         Unreadable, identity)
 
 MARKER = "TODO(phobos-import)"
 REPOSITORY = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'CnCRAZER/CnCNet-YR-Extension')}/blob/main/"
@@ -67,11 +68,7 @@ class Import(NamedTuple):
     build: str
     overlap: str  # why an older form of the same hook may run next to the import, usually empty
     code: tuple
-
-
-def identity(entry):
-    """What makes a hook or patch the same one in another DLL. Patches have no name there."""
-    return entry.address, entry.name if entry.kind == "hook" else entry.size
+    copied: bool  # whether the import replaces code of the spawner, which still has its own copy
 
 
 def names_of(entries):
@@ -194,7 +191,8 @@ def read_imports(package):
         except Unreadable as problem:
             problems.append(f"{path}: {problem}")
             continue
-        item = Import(unit if unit.endswith("/") else path, *fields, tuple(code.get(unit, ())))
+        copied = any(SPAWNER_COPY in line for _, line in comments[unit])
+        item = Import(unit if unit.endswith("/") else path, *fields, tuple(code.get(unit, ())), copied)
         problems += uncredited(item.credits, comments[unit])
         imports.append(item)
     return imports, problems
@@ -226,6 +224,8 @@ def judge(item, package):
     if in_phobos:
         return "PROBLEM", (f"{package} already has {in_phobos}, so an import would run next to it. Drop the import, or "
                            "add an 'Overlap' line that says what Phobos lacks and why both can run.")
+    if in_spawner and item.copied:
+        return "WAITING", f"Missing in {package}. The spawner still has its own copy, see SPAWNER-TODO.md."
     if in_spawner:
         return "REMOVE", (f"The CnCNet Spawner in the client package has {in_spawner}. Confirm that this is the "
                           "feature and delete the import.")

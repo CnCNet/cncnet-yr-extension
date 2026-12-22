@@ -6,7 +6,7 @@
 ...is an engine extension for Yuri's Revenge, based on [YRpp](https://github.com/Phobos-developers/YRpp) and [SyringeEx](https://github.com/Phobos-developers/SyringeEx) to allow injecting code. It is built as `CnCNet-YR-Extension.dll` and is meant to be loaded alongside [Ares](https://github.com/Ares-Developers/Ares), [Phobos](https://github.com/Phobos-developers/Phobos) and the [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) rather than to replace them.
 
 > **Note**
-> This is a clean starting point. The DLL loads and logs its version, and does not change the game yet.
+> This is an early version. [CREDITS.md](CREDITS.md) lists the features it borrows from newer Phobos versions and the code that comes from the CnCNet Spawner.
 
 EA has not endorsed and does not support this product.
 
@@ -30,7 +30,7 @@ Installation and Usage
 2. Place both files in the game folder, where your `gamemd.exe` is located. The PDB is optional and makes crash dumps readable.
 3. Launch the game as usual, through your client or with `Syringe.exe "gamemd.exe" [command line arguments for gamemd.exe]`. Syringe loads every compatible DLL in the folder.
 
-If your launcher passes `-i=` options to Syringe, only the DLLs it names are loaded. Add `-i=CnCNet-YR-Extension.dll` after the others.
+If your launcher passes `-i=` options to Syringe, only the DLLs it names are loaded, in that order. Put `-i=CnCNet-YR-Extension.dll` after the Spawner and before Phobos: `-i=Ares.dll -i=CnCNet-Spawner.dll -i=CnCNet-YR-Extension.dll -i=Phobos.dll`. That is also the order without `-i=` options. Everyone in a multiplayer game needs the same version of the DLL.
 
 ### How to check that it is loaded
 
@@ -74,6 +74,10 @@ The [check-hooks guide](.agents/skills/check-hooks/SKILL.md) explains the result
 ### Features from newer Phobos versions
 
 The [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package) decides which Phobos players get. A feature that upstream Phobos has and that version lacks may be imported here until the package catches up. Every import is marked with a TODO and credits its authors. GitHub compares them with the client package every day and opens an issue when it is time to remove them. The [import guide](.agents/skills/import-from-phobos/SKILL.md) has the details.
+
+### Code from the CnCNet Spawner
+
+CnCNet's own build of the Spawner has fixes and speed-ups that the public version lacks. Those that do not depend on the Spawner move here. [SPAWNER-TODO.md](SPAWNER-TODO.md) lists what the Spawner can drop in return, and [AGENTS.md](AGENTS.md#code-from-the-spawner) has the rules.
 
 Credits
 -------

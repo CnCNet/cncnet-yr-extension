@@ -9,7 +9,9 @@ CnCNet-YR-Extension is a C++20 engine extension for Command & Conquer: Yuri's Re
 ## Ground rules
 
 1. **Work next to the other DLLs.** Every change must run with Ares, Phobos and the CnCNet Spawner loaded. Run the hook check below for every hook or patch you add, move or remove.
-2. **Do not port code in, with one exception.** The repository starts clean on purpose. Do not copy features from Ares, the Spawner or CnCNet-DLL-for-Ares. A feature of upstream Phobos may be imported as long as the [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package) ships a Phobos without it. See [Imports from Phobos](#imports-from-phobos).
+2. **Do not port code in, with two exceptions.** The repository started clean on purpose. Do not copy features from Ares, the Spawner or CnCNet-DLL-for-Ares.
+   - A feature of upstream Phobos may be imported as long as the [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package) ships a Phobos without it. See [Imports from Phobos](#imports-from-phobos).
+   - Code that only CnCNet's own build of the Spawner has may move here if it does not build on the Spawner. See [Code from the spawner](#code-from-the-spawner).
 3. **Credit the authors.** Name the people behind everything that comes from another project in [CREDITS.md](CREDITS.md), and keep the copyright notices and author comments of their code. See [Credits](#credits).
 4. **Do not guess about the game.** Addresses, instruction boundaries, registers and stack offsets come from a disassembly of `gamemd.exe` 1.001 or from code that is known to work. If you have no disassembly, say which facts you could not verify.
 5. **Never commit game files**, such as `gamemd.exe`, MIX archives or disassembly databases.
@@ -40,9 +42,10 @@ There are no automated tests. A passing build does not show that a hook works, s
 | `src/New/` | New types and entities |
 | `src/Misc/` | Hooks that belong to no single class |
 | `src/PhobosImports/` | Features borrowed from a newer Phobos, one file or folder each |
+| `src/Perf/` | Speed-ups with the results of the code they replace, one file each |
 | `YRpp/` | Submodule, do not edit it here |
 
-Create the `Ext`, `New`, `Misc` and `PhobosImports` folders when they are first needed.
+Create the `Ext`, `New`, `Misc`, `PhobosImports` and `Perf` folders when they are first needed.
 
 - Add every new file to `CnCNet-YR-Extension.vcxproj`: `.cpp` under `<ClCompile>`, `.h` under `<ClInclude>`, with backslashes. A `.cpp` that is not listed is not compiled, and nothing warns you.
 - A YRpp update is its own pull request. Use the commit that Phobos uses, so that both see the same class layouts.
@@ -79,8 +82,9 @@ python .agents/skills/check-hooks/check_hooks.py --client-package
 
 The first command compares all hooks and patches in `src/` with lists made from the source code of Phobos and the Spawner and from Ares 3.0p1. The second downloads the DLLs of the CnCNet YR client package, which are the ones players get, and compares with those. Run both, because each sees changes that the other does not. The script needs Python 3.8 or newer and runs on any system. Read [the check-hooks skill](.agents/skills/check-hooks/SKILL.md) before you add a hook: it explains each result and what the script cannot see.
 
-- `CONFLICT` must be fixed before the pull request is merged.
-- `SHARED` is allowed when every hook at that address still gets its turn. SyringeEx calls them one after the other and stops at the first that does not return `0`. Do not rely on their order.
+- `CONFLICT` must be fixed before the pull request is merged. `OVERLAP` is a conflict that the file explains in an `// Overlap:` line with the address and the other DLL. It needs the agreement of the maintainer.
+- `COPY` is code that moved here and that the spawner still has as well. Nothing to do, see [Code from the spawner](#code-from-the-spawner).
+- `SHARED` is allowed when every hook at that address still gets its turn. SyringeEx calls them one after the other and stops at the first that does not return `0`. Do not rely on their order. If ours has to replace the other hook, say so in the file and in the pull request, and get the agreement of the maintainer.
 - `NEARBY` and the other hooks in the same function have to be read. Another DLL may jump over your address.
 
 ### Imports from Phobos
@@ -88,8 +92,19 @@ The first command compares all hooks and patches in `src/` with lists made from 
 Read [the import-from-phobos skill](.agents/skills/import-from-phobos/SKILL.md) before you copy anything from Phobos. In short:
 
 - Each imported feature gets its own file or folder in `src/PhobosImports/`, and starts with a `TODO(phobos-import)` comment that names the feature, its source, its authors and the Phobos build it is missing in. `check_imports.py --new` prints that comment, and `find_credits.py` lists the authors.
-- Keep the hook names, INI tags and behavior of Phobos. An import can only add to the shipped Phobos, not change what it does.
-- GitHub compares the imports with the client package every day. When the package has a feature itself, it opens an issue with the imports to remove. Treat that issue as work to do: tell the maintainer when you see it, and remove the imports in a pull request of their own.
+- Keep the hook names, INI tags and behavior of Phobos. An import can only add to the shipped Phobos. Changing what it does needs the agreement of the maintainer and an `// Overlap:` line.
+- GitHub compares the imports with the client package every day. When its Phobos has a feature itself, it opens an issue with the imports to remove. Treat that issue as work to do: tell the maintainer when you see it, and remove the imports in a pull request of their own.
+
+### Code from the spawner
+
+Players get a spawner built from the branch [`yr-build`](https://github.com/11EJDE11/yrpp-spawner/tree/yr-build) of 11EJDE11/yrpp-spawner. It has much that the public [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) lacks. What does not depend on the spawner moves here, so that the two get closer again.
+
+- Move only code that the public spawner lacks and that works without the spawner's own code. Anything built on a feature of the spawner, such as replays, spectator views, beacons or netcode, stays in the spawner entirely. Do not split such a feature between the two DLLs.
+- When upstream Phobos has the same feature, it is an import: take it from Phobos and not from the spawner. If that would need too much of Phobos, take the spawner's version, and credit its author as well.
+- The spawner keeps its copy until an update of the client package drops it. Until then both DLLs run the code, in either order. Check that this is safe: the first hook ends the chain, or doing the same thing twice changes nothing. If it is not, keep the code here switched off while the spawner has it.
+- Write `// TODO(spawner-copy): Delete <file> in the spawner, see SPAWNER-TODO.md.` at the top of the file and add an entry to [SPAWNER-TODO.md](SPAWNER-TODO.md).
+- Keep the copyright header of the file, and name its authors in [CREDITS.md](CREDITS.md) by hand.
+- Private code of the hardened spawner never comes here, and is not described here either.
 
 ### Credits
 
@@ -142,6 +157,7 @@ Put this list in the pull request:
 - [ ] Builds without new warnings
 - [ ] Both hook checks: no conflicts, shared and nearby hooks explained
 - [ ] Imports from Phobos are marked, and missing in the client package
+- [ ] Code from the spawner is marked and in SPAWNER-TODO.md
 - [ ] Authors of code from other projects are in CREDITS.md
 - [ ] New files are in CnCNet-YR-Extension.vcxproj
 - [ ] Code format checked
