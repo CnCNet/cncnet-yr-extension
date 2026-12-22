@@ -43,6 +43,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - AI players pick the closest enemy (`src/Ext/House/Hooks.AIEnemySelection.cpp`), based on a fix by TaranDahl in Phobos
 - **EJ (11EJDE11)**:
   - No reading past the end of short AI rules lists (`src/Ext/Rules/Hooks.AIDifficultyLists.cpp`)
+  - Vehicles no longer blow up when a friendly unit walks at them (`src/Ext/Unit/Hooks.StuckCheckHeadOn.cpp`)
 
 ## Code and files the project started with
 
