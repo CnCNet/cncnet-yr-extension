@@ -65,6 +65,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Tile drawers are kept when a trigger changes the lighting (`src/Perf/Perf.LightRetint.cpp`)
   - Faster spotlights (`src/Perf/Perf.Spotlight.cpp`)
   - Faster terrain tiles (`src/Perf/Perf.TileBlit.cpp`)
+  - Faster masked shadows (`src/Perf/Perf.VoxelShadowMask.cpp`)
 
 ## Code and files the project started with
 
