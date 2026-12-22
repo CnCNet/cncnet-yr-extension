@@ -30,6 +30,7 @@
     <ClCompile Include="src\PhobosImports\ObserverBombVisibility.cpp" />
     <ClCompile Include="src\PhobosImports\OffMapCrash.cpp" />
     <ClCompile Include="src\PhobosImports\ParasiteLocation.cpp" />
+    <ClCompile Include="src\PhobosImports\SellEventCheck.cpp" />
     <ClCompile Include="src\PhobosImports\SellWallCursor.cpp" />
     <ClCompile Include="src\PhobosImports\SonicWaveMargin.cpp" />
     <ClCompile Include="src\PhobosImports\TunnelOwnerChange.cpp" />
