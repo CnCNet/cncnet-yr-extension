@@ -128,6 +128,7 @@ DEFINE_HOOK(0x6BD7CB, WinMain_PerfPatches, 0x5)
 	Perf::Weapons::Apply();
 	Perf::Detach::Apply();
 	Perf::AStar::Apply();
+	Perf::ThreatAllies::Check();
 
 	return 0;
 }

@@ -60,3 +60,4 @@ These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, 
 - [ ] `src/Perf/Perf.Weapons.cpp`: weapon slots are read directly.
 - [ ] `src/Perf/Perf.Detach.cpp`: only the objects that care are told when an object goes away.
 - [ ] `src/Perf/Perf.AStar.cpp`: faster route search.
+- [ ] `src/Perf/Perf.ThreatAllies.cpp`: allies are judged once per target search.

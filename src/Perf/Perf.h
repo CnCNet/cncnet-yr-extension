@@ -48,6 +48,7 @@ namespace Perf
 	namespace Weapons { void Apply(); }
 	namespace Detach { void Apply(); }
 	namespace AStar { void Apply(); }
+	namespace ThreatAllies { void Check(); }
 
 	// A Syringe hook as a DLL lists it in its hook table: where, how many bytes, whose and which.
 	struct KnownHook { DWORD Address; DWORD Length; const wchar_t* Module; const char* Name; };
