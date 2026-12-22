@@ -35,3 +35,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.TreeCellInfantryOwner.cpp`: infantry walking through a cell with a tree no longer blocks it for other players. Now in `src/PhobosImports/TreeCellInfantryOwner.cpp`.
 - [ ] `Bugfixes.ChronoNoRoom.cpp`: chronoshifted units stay where they are when there is no free cell. Now in `src/PhobosImports/ChronoshiftNoFreeCell.cpp`.
 - [ ] `Bugfixes.MirageInsignia.cpp`: no veterancy insignia on enemy units that are disguised as trees. Now in `src/PhobosImports/TreeDisguiseInsignia.cpp`.
+- [ ] `Bugfixes.DeployedInfantryDamage.cpp`: deployed infantry on slopes takes damage with Ares. Now in `src/PhobosImports/DeployedInfantryDamage.cpp`.
