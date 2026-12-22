@@ -12,6 +12,7 @@ Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used 
 - **AI players without an enemy no longer pick an ally** ([source](https://github.com/Phobos-developers/Phobos/pull/1510)) - TaranDahl
 - **Aircraft that are shot down outside the map finish crashing** ([source](https://github.com/Phobos-developers/Phobos/pull/2149)) - RAZER, TaranDahl
 - **Every miner next to its refinery goes back to work, not only Chrono Miners** ([source](https://github.com/Phobos-developers/Phobos/pull/2156)) - TaranDahl
+- **Infantry walking through a cell with a tree no longer blocks it for other players** ([source](https://github.com/Phobos-developers/Phobos/pull/1885)) - TaranDahl, adapted by RAZER for the CnCNet Spawner
 - **Miners keep looking for ore when their field runs out** ([source](https://github.com/Phobos-developers/Phobos/pull/2157)) - TaranDahl
 - **No crash when a sonic wave is drawn near the top of the screen** ([source](https://github.com/Phobos-developers/Phobos/pull/2474)) - JerryDing07, NetsuNegi
 - **No crash when the firer of a wave is right above or below its target** ([source](https://github.com/Phobos-developers/Phobos/pull/2476)) - JerryDing07
@@ -27,6 +28,13 @@ Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used 
 <!-- end of imports -->
 
 This list is filled by `check_imports.py --credits` from the comments in `src/PhobosImports/`. Change the credits there.
+
+## Code from the CnCNet Spawner
+
+Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-build`](https://github.com/11EJDE11/yrpp-spawner/tree/yr-build) of 11EJDE11/yrpp-spawner, licensed under the GPL v3 or later, Copyright (C) 2026-present CnCNet:
+
+- **RAZER**:
+  - The check for the spots that trees take (`src/PhobosImports/TreeCellInfantryOwner.cpp`)
 
 ## Code and files the project started with
 

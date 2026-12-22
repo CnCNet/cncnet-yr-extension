@@ -33,6 +33,7 @@
     <ClCompile Include="src\PhobosImports\SellEventCheck.cpp" />
     <ClCompile Include="src\PhobosImports\SellWallCursor.cpp" />
     <ClCompile Include="src\PhobosImports\SonicWaveMargin.cpp" />
+    <ClCompile Include="src\PhobosImports\TreeCellInfantryOwner.cpp" />
     <ClCompile Include="src\PhobosImports\TunnelOwnerChange.cpp" />
     <ClCompile Include="src\PhobosImports\VoxelCacheSize.cpp" />
     <ClCompile Include="src\PhobosImports\WallUntargetable.cpp" />
