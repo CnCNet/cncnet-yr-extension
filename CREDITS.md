@@ -1,6 +1,6 @@
 # Credits
 
-This page names the people whose work is part of CnCNet-YR. Everything that comes from another project is credited here.
+This page names the people whose work is part of CnCNet-YR-Extension. Everything that comes from another project is credited here.
 
 ## Features imported from Phobos
 

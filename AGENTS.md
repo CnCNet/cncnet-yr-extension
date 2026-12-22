@@ -4,7 +4,7 @@ These instructions are for coding agents and for the people who use them. You ar
 
 ## The project
 
-CnCNet-YR is a C++20 engine extension for Command & Conquer: Yuri's Revenge. It builds `CnCNet-YR.dll`, a 32-bit DLL that [SyringeEx](https://github.com/Phobos-developers/SyringeEx) loads into `gamemd.exe`, together with `Ares.dll`, `Phobos.dll` and `CnCNet-Spawner.dll`. [YRpp](https://github.com/Phobos-developers/YRpp) (submodule in `YRpp/`) describes the game's classes and functions.
+CnCNet-YR-Extension is a C++20 engine extension for Command & Conquer: Yuri's Revenge. It builds `CnCNet-YR-Extension.dll`, a 32-bit DLL that [SyringeEx](https://github.com/Phobos-developers/SyringeEx) loads into `gamemd.exe`, together with `Ares.dll`, `Phobos.dll` and `CnCNet-Spawner.dll`. [YRpp](https://github.com/Phobos-developers/YRpp) (submodule in `YRpp/`) describes the game's classes and functions.
 
 ## Ground rules
 
@@ -33,8 +33,8 @@ There are no automated tests. A passing build does not show that a hook works, s
 
 | Path | Contents |
 | --- | --- |
-| `src/CnCNetYR.cpp`, `.h` | DLL entry point and startup hooks |
-| `src/CnCNetYR.version.h` | Version numbers |
+| `src/CnCNetYRExtension.cpp`, `.h` | DLL entry point and startup hooks |
+| `src/CnCNetYRExtension.version.h` | Version numbers |
 | `src/Utilities/` | Logging, memory patches and hook macros |
 | `src/Ext/<ClassName>/` | Extensions of a game class: `Body.h`, `Body.cpp`, `Hooks.cpp` |
 | `src/New/` | New types and entities |
@@ -44,7 +44,7 @@ There are no automated tests. A passing build does not show that a hook works, s
 
 Create the `Ext`, `New`, `Misc` and `PhobosImports` folders when they are first needed.
 
-- Add every new file to `CnCNet-YR.vcxproj`: `.cpp` under `<ClCompile>`, `.h` under `<ClInclude>`, with backslashes. A `.cpp` that is not listed is not compiled, and nothing warns you.
+- Add every new file to `CnCNet-YR-Extension.vcxproj`: `.cpp` under `<ClCompile>`, `.h` under `<ClInclude>`, with backslashes. A `.cpp` that is not listed is not compiled, and nothing warns you.
 - A YRpp update is its own pull request. Use the commit that Phobos uses, so that both see the same class layouts.
 
 ## Hooks
@@ -140,7 +140,7 @@ Put this list in the pull request:
 - [ ] Both hook checks: no conflicts, shared and nearby hooks explained
 - [ ] Imports from Phobos are marked, and missing in the client package
 - [ ] Authors of code from other projects are in CREDITS.md
-- [ ] New files are in CnCNet-YR.vcxproj
+- [ ] New files are in CnCNet-YR-Extension.vcxproj
 - [ ] Code format checked
 - [ ] Tested in the game with Ares, Phobos and the Spawner, or marked as untested
 ```

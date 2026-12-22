@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup Label="Globals">
-    <ProjectName>CnCNet-YR</ProjectName>
-    <RootNamespace>CnCNetYR</RootNamespace>
+    <ProjectName>CnCNet-YR-Extension</ProjectName>
+    <RootNamespace>CnCNetYRExtension</RootNamespace>
     <ProjectGuid>{1625323C-6BA7-45EE-9362-CA2DCE99FFA7}</ProjectGuid>
     <VCProjectVersion>15.0</VCProjectVersion>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
@@ -11,7 +11,7 @@
     <YRppDir>$(ThisDir)YRpp</YRppDir>
   </PropertyGroup>
   <!-- Import props -->
-  <Import Project="$(ThisDir)CnCNet-YR.props" />
+  <Import Project="$(ThisDir)CnCNet-YR-Extension.props" />
   <Import Project="$(YRppDir)\YRpp.props" />
   <!-- Resource files -->
   <ItemGroup>
@@ -20,7 +20,7 @@
   <!-- Compiled files -->
   <ItemGroup>
     <!-- src -->
-    <ClCompile Include="src\CnCNetYR.cpp" />
+    <ClCompile Include="src\CnCNetYRExtension.cpp" />
     <!-- src\Utilities -->
     <ClCompile Include="src\Utilities\Debug.cpp" />
     <ClCompile Include="src\Utilities\Patch.cpp" />
@@ -28,8 +28,8 @@
   <!-- Header files -->
   <ItemGroup>
     <!-- src -->
-    <ClInclude Include="src\CnCNetYR.h" />
-    <ClInclude Include="src\CnCNetYR.version.h" />
+    <ClInclude Include="src\CnCNetYRExtension.h" />
+    <ClInclude Include="src\CnCNetYRExtension.version.h" />
     <!-- src\Utilities -->
     <ClInclude Include="src\Utilities\Debug.h" />
     <ClInclude Include="src\Utilities\Macro.h" />

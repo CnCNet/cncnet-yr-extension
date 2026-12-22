@@ -1,5 +1,5 @@
-name: 'Build CnCNet-YR'
-description: 'Builds CnCNet-YR.dll and, when a name is given, uploads it as an artifact'
+name: 'Build CnCNet-YR-Extension'
+description: 'Builds CnCNet-YR-Extension.dll and, when a name is given, uploads it as an artifact'
 inputs:
   build-config:
     description: 'Configuration to build: Debug, Nightly or Release'
@@ -22,7 +22,7 @@ runs:
     env:
       BUILD_CONFIG: ${{ inputs.build-config }}
       BUILD_BRANCH: ${{ github.head_ref || github.ref_name }}
-    run: msbuild CnCNet-YR.sln /m "/p:Configuration=$env:BUILD_CONFIG" "/p:GitBranch=$env:BUILD_BRANCH"
+    run: msbuild CnCNet-YR-Extension.sln /m "/p:Configuration=$env:BUILD_CONFIG" "/p:GitBranch=$env:BUILD_BRANCH"
     shell: pwsh
 
   - name: Upload artifact
@@ -33,6 +33,6 @@ runs:
       path: |
         LICENSE.md
         CREDITS.md
-        ${{ inputs.build-config }}/CnCNet-YR.dll
-        ${{ inputs.build-config }}/CnCNet-YR.pdb
+        ${{ inputs.build-config }}/CnCNet-YR-Extension.dll
+        ${{ inputs.build-config }}/CnCNet-YR-Extension.pdb
       if-no-files-found: error

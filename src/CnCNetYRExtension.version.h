@@ -11,7 +11,7 @@
 #define FILE_VERSION VERSION_MAJOR, VERSION_MINOR, VERSION_REVISION, VERSION_PATCH
 #define FILE_VERSION_STR _STR(VERSION_MAJOR) "." _STR(VERSION_MINOR) "." _STR(VERSION_REVISION) "." _STR(VERSION_PATCH)
 
-// GIT_COMMIT and GIT_BRANCH are passed in by CnCNet-YR.props.
+// GIT_COMMIT and GIT_BRANCH are passed in by CnCNet-YR-Extension.props.
 #ifndef GIT_COMMIT
 	#define GIT_COMMIT unknown
 #endif
@@ -30,6 +30,6 @@
 	#define PRODUCT_VERSION FILE_VERSION_STR " debug (" GIT_INFO ")"
 #endif
 
-#define PRODUCT_NAME "CnCNet-YR"
+#define PRODUCT_NAME "CnCNet-YR-Extension"
 #define PRODUCT_FILE_NAME PRODUCT_NAME ".dll"
 #define FILE_DESCRIPTION "Yuri's Revenge engine extension for use with Ares, Phobos and the CnCNet Spawner"

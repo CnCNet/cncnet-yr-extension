@@ -5,7 +5,7 @@ description: Imports a feature from a newer upstream Phobos that the CnCNet YR c
 
 # Import from Phobos
 
-Players get Phobos from the [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package), which is often older than upstream Phobos. A feature that is missing there may be borrowed until the package catches up. After that the import has to go: the same feature would run twice, once in `Phobos.dll` and once in `CnCNet-YR.dll`.
+Players get Phobos from the [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package), which is often older than upstream Phobos. A feature that is missing there may be borrowed until the package catches up. After that the import has to go: the same feature would run twice, once in `Phobos.dll` and once in `CnCNet-YR-Extension.dll`.
 
 ## 1. Check that the import is allowed
 
@@ -54,7 +54,7 @@ All of these must be true:
    A long list can go on several `Credits` lines. "Phobos contributors" is not enough, name the people.
 4. Keep the hook names, hook addresses, INI tags and behavior of Phobos. The reminder finds the feature by its hooks, and maps and mods must not notice when Phobos takes over.
 5. Change only what is needed to build it here, and say in the pull request what you changed. Keep the copyright notices and the comments that name an author.
-6. Add the files to `CnCNet-YR.vcxproj`.
+6. Add the files to `CnCNet-YR-Extension.vcxproj`.
 7. Copy the credits to [CREDITS.md](../../../CREDITS.md), which is part of every download:
 
    ```
@@ -85,7 +85,7 @@ A `CONFLICT` or `SHARED` result with a DLL of the client package at an address o
 GitHub runs the check every day and after every push to `main`. When the client package has a feature itself, or ships a newer Phobos, GitHub opens an issue that lists the imports to remove or check. It closes the issue when nothing is left.
 
 1. Look up the feature in the source of the shipped version. Does it have the feature, with the same behavior?
-2. If it does, delete the files of the import and their lines in `CnCNet-YR.vcxproj`. Then run `check_imports.py --credits`, which takes it off `CREDITS.md`. Do not change anything else in that pull request. Released versions keep the credits in their own zip and tag.
+2. If it does, delete the files of the import and their lines in `CnCNet-YR-Extension.vcxproj`. Then run `check_imports.py --credits`, which takes it off `CREDITS.md`. Do not change anything else in that pull request. Released versions keep the credits in their own zip and tag.
 3. If it does not, keep the import and replace its `Missing in` line with the one that `check_imports.py --new` prints.
 4. Run the three commands from step 3.
 5. Release the DLL without the import together with the client package that has the feature. Until both are out, players have the feature twice or not at all.

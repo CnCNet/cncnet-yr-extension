@@ -23,7 +23,7 @@ from typing import NamedTuple, Tuple
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 KNOWN = HERE / "known"
-OWN_DLL = "CnCNet-YR.dll"
+OWN_DLL = "CnCNet-YR-Extension.dll"
 
 # The DLLs that players get. The develop branch of the package becomes its next release.
 CLIENT_PACKAGE = "https://raw.githubusercontent.com/CnCNet/cncnet-yr-client-package/develop/package/"

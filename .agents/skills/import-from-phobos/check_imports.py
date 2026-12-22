@@ -28,7 +28,7 @@ import find_credits  # noqa: E402
 from check_hooks import IMPORTS, KNOWN, ROOT, SOURCE_FILES, UPSTREAM_PHOBOS, Unreadable  # noqa: E402
 
 MARKER = "TODO(phobos-import)"
-REPOSITORY = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'CnCRAZER/CnCNet-YR')}/blob/main/"
+REPOSITORY = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'CnCRAZER/CnCNet-YR-Extension')}/blob/main/"
 FIELD = re.compile(r"\s*//\s*(Feature|Source|Credits|Missing in|Overlap):\s*(.*?)\s*\Z")
 SOURCE = re.compile(r"https://github\.com/Phobos-developers/Phobos/(pull/\d+|commit/[0-9a-f]{7,40})\Z")
 MISSING_IN = re.compile(r"Phobos (.+) \(([0-9a-f]{8})\)\Z")

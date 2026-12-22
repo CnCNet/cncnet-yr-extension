@@ -1,9 +1,9 @@
-# CnCNet-YR
+# CnCNet-YR-Extension
 
-[![Nightly Build](https://github.com/CnCRAZER/CnCNet-YR/actions/workflows/nightly.yml/badge.svg?branch=main)](https://github.com/CnCRAZER/CnCNet-YR/actions/workflows/nightly.yml)
+[![Nightly Build](https://github.com/CnCRAZER/CnCNet-YR-Extension/actions/workflows/nightly.yml/badge.svg?branch=main)](https://github.com/CnCRAZER/CnCNet-YR-Extension/actions/workflows/nightly.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE.md)
 
-...is an engine extension for Yuri's Revenge, based on [YRpp](https://github.com/Phobos-developers/YRpp) and [SyringeEx](https://github.com/Phobos-developers/SyringeEx) to allow injecting code. It is built as `CnCNet-YR.dll` and is meant to be loaded alongside [Ares](https://github.com/Ares-Developers/Ares), [Phobos](https://github.com/Phobos-developers/Phobos) and the [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) rather than to replace them.
+...is an engine extension for Yuri's Revenge, based on [YRpp](https://github.com/Phobos-developers/YRpp) and [SyringeEx](https://github.com/Phobos-developers/SyringeEx) to allow injecting code. It is built as `CnCNet-YR-Extension.dll` and is meant to be loaded alongside [Ares](https://github.com/Ares-Developers/Ares), [Phobos](https://github.com/Phobos-developers/Phobos) and the [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) rather than to replace them.
 
 > **Note**
 > This is a clean starting point. The DLL loads and logs its version, and does not change the game yet.
@@ -14,9 +14,9 @@ Downloads
 ---------
 
 You can choose one of the following:
-- [Releases](https://github.com/CnCRAZER/CnCNet-YR/releases) (none published yet)
-- [Latest nightly build](https://github.com/CnCRAZER/CnCNet-YR/actions/workflows/nightly.yml?query=branch%3Amain) of the `main` branch
-- Nightly builds of individual changes, from the checks of their [pull request](https://github.com/CnCRAZER/CnCNet-YR/pulls)
+- [Releases](https://github.com/CnCRAZER/CnCNet-YR-Extension/releases) (none published yet)
+- [Latest nightly build](https://github.com/CnCRAZER/CnCNet-YR-Extension/actions/workflows/nightly.yml?query=branch%3Amain) of the `main` branch
+- Nightly builds of individual changes, from the checks of their [pull request](https://github.com/CnCRAZER/CnCNet-YR-Extension/pulls)
 
 ### Note on nightly builds
 
@@ -26,26 +26,26 @@ Installation and Usage
 ----------------------
 
 0. Set up the game folder with Ares, Phobos and the CnCNet Spawner. Phobos requires [SyringeEx](https://github.com/Phobos-developers/SyringeEx/releases) (v0.1.0.2 or newer), so use its `Syringe.exe`.
-1. Obtain `CnCNet-YR.dll` and `CnCNet-YR.pdb` from one of the [downloads](#downloads) above.
+1. Obtain `CnCNet-YR-Extension.dll` and `CnCNet-YR-Extension.pdb` from one of the [downloads](#downloads) above.
 2. Place both files in the game folder, where your `gamemd.exe` is located. The PDB is optional and makes crash dumps readable.
 3. Launch the game as usual, through your client or with `Syringe.exe "gamemd.exe" [command line arguments for gamemd.exe]`. Syringe loads every compatible DLL in the folder.
 
-If your launcher passes `-i=` options to Syringe, only the DLLs it names are loaded. Add `-i=CnCNet-YR.dll` after the others.
+If your launcher passes `-i=` options to Syringe, only the DLLs it names are loaded. Add `-i=CnCNet-YR-Extension.dll` after the others.
 
 ### How to check that it is loaded
 
-- `syringe.log` contains `Recognized DLL: "CnCNet-YR.dll"`.
+- `syringe.log` contains `Recognized DLL: "CnCNet-YR-Extension.dll"`.
 - If you start the game with `-LOG`, the version also appears in the log that Ares writes to the `debug` folder.
 
 Building manually
 -----------------
 
 0. Install **Visual Studio** (2022 is minimum) with the dependencies listed in `.vsconfig`. It prompts you to install missing ones when you open the project. **VS Build Tools** with the same dependencies are enough if you only use the command line scripts.
-1. Clone this repo recursively, which also clones YRpp: `git clone --recurse-submodules https://github.com/CnCRAZER/CnCNet-YR.git`. If you already cloned without recursion, run `git submodule update --init --recursive`.
+1. Clone this repo recursively, which also clones YRpp: `git clone --recurse-submodules https://github.com/CnCRAZER/CnCNet-YR-Extension.git`. If you already cloned without recursion, run `git submodule update --init --recursive`.
 2. To build the extension:
-   - in Visual Studio: open `CnCNet-YR.sln` and build it (`Debug` build config is recommended);
+   - in Visual Studio: open `CnCNet-YR-Extension.sln` and build it (`Debug` build config is recommended);
    - barebones: run `scripts\build_debug.bat`.
-3. Upon build completion the resulting `CnCNet-YR.dll` and `CnCNet-YR.pdb` are placed in the subfolder named after the build config.
+3. Upon build completion the resulting `CnCNet-YR-Extension.dll` and `CnCNet-YR-Extension.pdb` are placed in the subfolder named after the build config.
 
 | Build config | Script | Use |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ Building manually
 
 ### Publishing a release
 
-Run `python .agents/skills/import-from-phobos/check_imports.py` to see whether an import has to go first. Set the version in `src/CnCNetYR.version.h`, then publish a release on GitHub. The Release configuration is built and attached to it as a zip, together with the license and the credits. If the release notes mention an imported feature, name Phobos and its authors there too.
+Run `python .agents/skills/import-from-phobos/check_imports.py` to see whether an import has to go first. Set the version in `src/CnCNetYRExtension.version.h`, then publish a release on GitHub. The Release configuration is built and attached to it as a zip, together with the license and the credits. If the release notes mention an imported feature, name Phobos and its authors there too.
 
 Contributing
 ------------
@@ -78,14 +78,14 @@ The [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-packag
 Credits
 -------
 
-CnCNet-YR builds on the work of the [Phobos](https://github.com/Phobos-developers/Phobos), [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) and [Ares](https://github.com/Ares-Developers) contributors. [CREDITS.md](CREDITS.md) names the authors of everything that comes from another project, including each feature imported from Phobos.
+CnCNet-YR-Extension builds on the work of the [Phobos](https://github.com/Phobos-developers/Phobos), [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) and [Ares](https://github.com/Ares-Developers) contributors. [CREDITS.md](CREDITS.md) names the authors of everything that comes from another project, including each feature imported from Phobos.
 
 Legal and License
 -----------------
 
 [![GPL v3](https://www.gnu.org/graphics/gplv3-127x51.png)](https://opensource.org/license/GPL-3.0)
 
-CnCNet-YR is an unofficial community project to extend the Red Alert 2 Yuri's Revenge engine. It is licensed under the [GNU General Public License v3](LICENSE.md), like the projects it is based on.
+CnCNet-YR-Extension is an unofficial community project to extend the Red Alert 2 Yuri's Revenge engine. It is licensed under the [GNU General Public License v3](LICENSE.md), like the projects it is based on.
 
 As a modification, the project complies with [EA C&C modding guidelines](https://www.ea.com/games/command-and-conquer/command-and-conquer-remastered/news/modding-faq). Should there be a conflict between the project's license and the modding guidelines, the guidelines take precedence.
 

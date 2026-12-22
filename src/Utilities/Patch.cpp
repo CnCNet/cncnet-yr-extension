@@ -1,11 +1,11 @@
 #include "Patch.h"
 #include "Macro.h"
 
-#include <CnCNetYR.h>
+#include <CnCNetYRExtension.h>
 
 static int GetSection(const char* sectionName, void** pVirtualAddress)
 {
-	auto hInstance = CnCNetYR::hInstance;
+	auto hInstance = CnCNetYRExtension::hInstance;
 	auto pHeader = reinterpret_cast<PIMAGE_NT_HEADERS>(((PIMAGE_DOS_HEADER)hInstance)->e_lfanew + (long)hInstance);
 
 	for (int i = 0; i < pHeader->FileHeader.NumberOfSections; i++)
