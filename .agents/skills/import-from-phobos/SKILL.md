@@ -12,7 +12,7 @@ Players get Phobos from the [CnCNet YR client package](https://github.com/CnCNet
 All of these must be true:
 
 - The code is merged in [Phobos-developers/Phobos](https://github.com/Phobos-developers/Phobos). Open pull requests, forks and other projects do not count.
-- The Phobos in the client package does not have the feature. `python .agents/skills/import-from-phobos/check_imports.py` prints that version. Look at the Phobos source and changelog of that version, not only at the newest documentation.
+- The Phobos in the client package does not have the feature. `python .agents/skills/import-from-phobos/check_imports.py` prints that version. Look at the Phobos source and changelog of that version, not only at the newest documentation. Get it with `git -C ../Phobos fetch --no-tags https://github.com/Phobos-developers/Phobos tag v0.4.0.2` and read files with `git -C ../Phobos show v0.4.0.2:<path>`, both with the number that the script prints.
 - The CnCNet Spawner in the client package does not have it either. It contains some fixes from newer Phobos versions.
 - The feature only adds code. The Phobos in the client package keeps running next to the import, so a change that edits or removes one of its hooks or patches usually has no effect, or both versions run. Ask the maintainer about those.
 - The feature does not need so much of Phobos around it that half of Phobos comes along. If it does, ask the maintainer first.
@@ -20,7 +20,7 @@ All of these must be true:
 ## 2. Add the import
 
 1. Put each feature in its own file or folder: `src/PhobosImports/<Feature>.cpp` or `src/PhobosImports/<Feature>/`. Do not mix it with our own code, so that it can be deleted in one go.
-2. Print the comment for the top of the file, and fill in the feature, the link to the pull request or commit, and the authors from step 3:
+2. Print the comment for the top of the file, and fill in the feature, the link to the pull request or commit, and the authors, which the next item finds:
 
    ```
    python .agents/skills/import-from-phobos/check_imports.py --new
@@ -46,7 +46,7 @@ All of these must be true:
    It prints a `Credits` line, and where in the Phobos changelog, credits page, commits and source comments each name comes from. The line is a start, not the answer. Before you use it:
 
    - Read the commit messages that the script prints. They sometimes name more people or other projects in their own words.
-   - Read the text and the discussion of the pull request on GitHub, which the script does not see.
+   - Read the text and the discussion of the pull request on GitHub, which the script does not see. If you cannot open it, say so in the pull request.
    - Leave out people whose work you do not import, and merge two names of the same person. The script marks names that are not on the credits page of Phobos.
    - Add the authors of older code that you take along. The script lists the comments that name them, and `git blame` on the imported lines shows the rest.
    - If Phobos ported the code from somewhere else, such as Ares or Vinifera, credit that project and its authors as well: `// Credits: ZivDero, ported from Vinifera`.
@@ -78,7 +78,7 @@ python .agents/skills/check-hooks/check_hooks.py --client-package
 
 The script recognizes Phobos code outside `src/PhobosImports/` with the list `known/phobos-develop.txt` of the hook check. If the feature is newer than that list, update the list first, see step 6 of the [check-hooks skill](../check-hooks/SKILL.md). The hook check does not compare imports with that list, because an import never runs next to the Phobos it came from.
 
-A `CONFLICT` or `SHARED` result with a DLL of the client package at an address of the import often means that this DLL already has the feature. Look at that first.
+A `CONFLICT` or `SHARED` result with a DLL of the client package at an address of the import often means that this DLL already has the feature. Look at that first. If only Ares shares the address and upstream Phobos has the same hook there, keep it and note it in the pull request.
 
 ## 4. Remove an import
 

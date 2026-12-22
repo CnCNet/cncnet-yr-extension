@@ -18,7 +18,7 @@ Look for what the other DLLs already do in the function you want to change. The 
 | `phobos-develop.txt` | The same for the newest Phobos, which the package will get one day |
 | `spawner.txt` | Hooks and patches of the public CnCNet Spawner source, with the source file. Players get a build with many more, see step 5 |
 
-Search them for the function's name and for its address range. If another DLL already has the behavior you want, tell the maintainer instead of adding a second version of it. If only `phobos-develop.txt` has it, players do not have it yet: import it as the [import-from-phobos skill](../import-from-phobos/SKILL.md) describes, and do not write your own version.
+Search them for the function's name and for its address range. The DLLs name the same function differently (`TechnoClass_AI`, `TechnoClass_Update`), so the address range counts. `check_hooks.py --near 512` lists everything within 512 bytes of your hooks. If another DLL already has the behavior you want, tell the maintainer instead of adding a second version of it. If only `phobos-develop.txt` has it, players do not have it yet: import it as the [import-from-phobos skill](../import-from-phobos/SKILL.md) describes, and do not write your own version.
 
 ## 2. Run the script
 
@@ -50,7 +50,7 @@ SyringeEx calls the hooks at an address one after the other. The first that does
 
 Check these by hand, and list the ones you could not check:
 
-- **Jumps over our hook.** Another hook earlier in the function may return to an address past ours. Read the other hooks in the function, not only the nearby ones. For Phobos and the Spawner, open the listed source file. For Ares only the name and address are known.
+- **Jumps over our hook.** Another hook earlier in the function may return to an address past ours. Read the other hooks in the function, not only the nearby ones. For Phobos and the Spawner, open the listed source file. Ares has no source here, but `Ares.dll` exports its hook functions, so a disassembler such as `objdump` shows what they return.
 - **Instruction boundaries.** The address, the address plus size, and every return address must be the start of an instruction. This needs a disassembly.
 - **Registers and stack.** Values read with `GET` and `GET_STACK` must be what the code expects, also after another DLL's hook ran.
 - **Replaced functions.** A patch at the start of a function or in a vtable can replace the whole function. Hooks further down then never run.
