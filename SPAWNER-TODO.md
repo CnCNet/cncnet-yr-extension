@@ -71,3 +71,7 @@ These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, 
 - [ ] `src/Perf/Perf.VoxelShadowMask.cpp`: faster masked shadows. The public spawner has an open pull request with the same code, number 127. If it is merged, delete the file here instead.
 - [ ] `src/Perf/Perf.VoxelShadowCache.cpp`, the hook 0x73C459: shadows of airborne vehicles stay cached.
 - [ ] `src/Perf/Perf.ZAdjust.cpp`: the depth of a unit is worked out once per frame.
+
+## Features
+
+- [ ] `ChronoHarvDetour.cpp`: `ChronoHarvDetourDistance`, the limit for how far a Chrono Miner goes to a free refinery. Now in `src/Ext/Unit/Hooks.ChronoHarvDetour.cpp`.
