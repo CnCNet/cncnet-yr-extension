@@ -68,6 +68,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Faster masked shadows (`src/Perf/Perf.VoxelShadowMask.cpp`)
   - Shadows of airborne vehicles stay cached (`src/Perf/Perf.VoxelShadowCache.cpp`)
   - The depth of a unit is worked out once per frame (`src/Perf/Perf.ZAdjust.cpp`)
+  - `ChronoHarvDetourDistance` (`src/Ext/Unit/Hooks.ChronoHarvDetour.cpp`)
 
 ## Code and files the project started with
 
