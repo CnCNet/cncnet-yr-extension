@@ -20,3 +20,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.MouseInterval.cpp`: the mouse cursor moves more than 60 times a second. Now in `src/PhobosImports/MouseInterval.cpp`. Then delete the `Overlap` line here as well.
 - [ ] `Bugfixes.OffMapCrash.cpp`: aircraft that are shot down outside the map finish crashing. Now in `src/PhobosImports/OffMapCrash.cpp`.
 - [ ] `Bugfixes.ParasiteLocation.cpp`: a parasite that is on the map no longer moves with its victim. Now in `src/PhobosImports/ParasiteLocation.cpp`.
+- [ ] `Bugfixes.TunnelOwnerChange.cpp`: units that change their owner inside a tunnel no longer get stuck. Now in `src/PhobosImports/TunnelOwnerChange.cpp`.
