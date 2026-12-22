@@ -62,6 +62,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Faster translucent rectangles (`src/Perf/Perf.FillRectTrans.cpp`)
   - Faster health pips (`src/Perf/Perf.HealthPips.cpp`)
   - Only the lit area is redrawn when a light changes (`src/Perf/Perf.LightRedraw.cpp`)
+  - Tile drawers are kept when a trigger changes the lighting (`src/Perf/Perf.LightRetint.cpp`)
 
 ## Code and files the project started with
 
