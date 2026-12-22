@@ -30,6 +30,8 @@ DEFINE_HOOK(0x7CD810, ExeRun, 0x9)
 	return 0;
 }
 
+// This hook is adapted from yrpp-spawner (https://github.com/CnCNet/yrpp-spawner),
+// Copyright (C) 2022-present CnCNet, licensed under the GNU General Public License v3 or later.
 DEFINE_HOOK(0x52F639, LogStartupMessages, 0x5)
 {
 	Debug::Log("Initialized " PRODUCT_NAME " " PRODUCT_VERSION "\n");

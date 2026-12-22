@@ -36,6 +36,8 @@ void Patch::ApplyStatic()
 	}
 }
 
+// The protection handling here is adapted from yrpp-spawner (https://github.com/CnCNet/yrpp-spawner),
+// Copyright (C) 2022-present CnCNet, licensed under the GNU General Public License v3 or later.
 void Patch::Apply()
 {
 	void* pAddress = (void*)this->offset;
