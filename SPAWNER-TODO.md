@@ -40,3 +40,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 ## Bug fixes
 
 - [ ] `Bugfixes.AIEnemySelection.cpp`, the hooks 0x4FD538 and 0x4FD635: AI players pick the closest enemy. Now in `src/Ext/House/Hooks.AIEnemySelection.cpp`.
+- [ ] `Bugfixes.AIDifficultyRules.cpp`: no reading past the end of short AI rules lists. Now in `src/Ext/Rules/Hooks.AIDifficultyLists.cpp`.

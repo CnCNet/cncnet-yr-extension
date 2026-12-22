@@ -23,6 +23,7 @@
     <ClCompile Include="src\CnCNetYRExtension.cpp" />
     <!-- src\Ext -->
     <ClCompile Include="src\Ext\House\Hooks.AIEnemySelection.cpp" />
+    <ClCompile Include="src\Ext\Rules\Hooks.AIDifficultyLists.cpp" />
     <!-- src\PhobosImports -->
     <ClCompile Include="src\PhobosImports\AIAngerOnAllies.cpp" />
     <ClCompile Include="src\PhobosImports\ChronoshiftNoFreeCell.cpp" />
