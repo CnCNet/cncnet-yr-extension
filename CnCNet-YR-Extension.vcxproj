@@ -35,6 +35,7 @@
     <ClCompile Include="src\Misc\GroupCellAction.cpp" />
     <ClCompile Include="src\Misc\PlanningRouteOwners.cpp" />
     <!-- src\Perf -->
+    <ClCompile Include="src\Perf\Perf.Detach.cpp" />
     <ClCompile Include="src\Perf\Perf.EmptyCells.cpp" />
     <ClCompile Include="src\Perf\Perf.Weapons.cpp" />
     <ClCompile Include="src\Perf\Perf.cpp" />

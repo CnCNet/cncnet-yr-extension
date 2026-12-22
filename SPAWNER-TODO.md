@@ -58,3 +58,4 @@ These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, 
 - [ ] `src/Perf/Perf.cpp` and `src/Perf/Perf.h`, except what starts `Perf.MapRevealer.cpp` and `ShroudTracker`: checks for the hooks of other DLLs. Do this last. `Perf.MapRevealer.cpp` stays in the spawner, because the spectator and replay views need it, and so does `Perf.CellShadow.cpp`, which the public spawner has too.
 - [ ] `src/Perf/Perf.EmptyCells.cpp`: target search skips empty cells.
 - [ ] `src/Perf/Perf.Weapons.cpp`: weapon slots are read directly.
+- [ ] `src/Perf/Perf.Detach.cpp`: only the objects that care are told when an object goes away.
