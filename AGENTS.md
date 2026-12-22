@@ -35,8 +35,8 @@ There are no automated tests. A passing build does not show that a hook works, s
 | --- | --- |
 | `src/CnCNetYRExtension.cpp`, `.h` | DLL entry point and startup hooks |
 | `src/CnCNetYRExtension.version.h` | Version numbers |
-| `src/Utilities/` | Logging, memory patches and hook macros |
-| `src/Ext/<ClassName>/` | Extensions of a game class: `Body.h`, `Body.cpp`, `Hooks.cpp` |
+| `src/Utilities/` | Logging, memory patches and hook macros. Include `<Utilities/Macro.h>` in every hook file |
+| `src/Ext/<Name>/` | Extensions of a game class, such as `src/Ext/Techno/` for `TechnoClass`: `Body.h`, `Body.cpp`, `Hooks.cpp` |
 | `src/New/` | New types and entities |
 | `src/Misc/` | Hooks that belong to no single class |
 | `src/PhobosImports/` | Features borrowed from a newer Phobos, one file or folder each |
@@ -65,7 +65,7 @@ DEFINE_HOOK(0x6FD0B0, TechnoClass_Update_Purpose, 0x6)
 - **Address**: the first byte of an instruction.
 - **Name**: `ClassName_Function_Purpose`, unique in the DLL.
 - **Size**: the bytes of all instructions the hook covers. SyringeEx writes a 5-byte jump, so cover at least 5 bytes and end on an instruction boundary. A smaller size is only right when the bytes up to the fifth are padding (`0x90`). Write the correct size even when the hook never returns `0`.
-- **Return value**: `0` runs the covered instructions and continues after them. An address jumps there and skips the covered instructions. Name return addresses in an `enum`. The stack depth must be the same at the hook and at the return address.
+- **Return value**: `0` runs the covered instructions and continues after them. An address jumps there and skips the covered instructions. Name return addresses in an `enum` inside the hook, the only place where the hook check sees them. The stack depth must be the same at the hook and at the return address.
 - **Several addresses for one function**: put `DEFINE_HOOK_AGAIN(address, Name, size)` above the `DEFINE_HOOK`.
 - **Registers and stack**: read with `GET`, `GET_STACK`, `LEA_STACK`, `REF_STACK` and `GET_BASE`, write with `R->EAX(value)` and so on. Write stack offsets as `STACK_OFFSET(depth, offset)`.
 - **Direct patches**: `DEFINE_PATCH`, `DEFINE_JUMP` and `DEFINE_FUNCTION_JUMP` in `src/Utilities/Macro.h` overwrite game code. They remove whatever another DLL placed there. Prefer a hook.
@@ -93,7 +93,7 @@ Read [the import-from-phobos skill](.agents/skills/import-from-phobos/SKILL.md) 
 
 ### Credits
 
-- An import names its authors in the `Credits` line of its comment. `check_imports.py --credits` copies them to `CREDITS.md`. The pull request check fails when the line names nobody, when it leaves out a name from the comments in the imported code, or when `CREDITS.md` is out of date. It cannot see any other missing name, so reviewers compare the line with the output of `find_credits.py`.
+- An import names its authors in the `Credits` line of its comment. `check_imports.py --credits` copies them to `CREDITS.md`. The pull request check fails when the line names nobody, when it leaves out a name from an `Author:`, `Credits:` or copyright comment in the imported code, or when `CREDITS.md` is out of date. It cannot see any other missing name, so reviewers compare the line with the output of `find_credits.py`.
 - Look for authors in every place that has them: the changelog and the credits page of the other project, the commits, the pull request, and the comments in the code. If the code was ported from a third project, credit that one too.
 - For anything else you take over, such as a macro, a script or a list, add the author, the project and its license to `CREDITS.md` by hand. Check first that the license allows it in a GPL v3 project.
 
@@ -106,7 +106,8 @@ Read [the import-from-phobos skill](.agents/skills/import-from-phobos/SKILL.md) 
 
 `.editorconfig` holds the machine-readable rules, and `Ctrl+K, Ctrl+D` in Visual Studio applies them. The style is that of Phobos.
 
-- Tabs for indentation in C++, two spaces in `.yml`, `.props` and `.vcxproj`. UTF-8, a newline at the end of the file, no trailing spaces. Git converts line endings to CRLF.
+- Tabs for indentation in C++, two spaces in `.yml`, `.props` and `.vcxproj`. UTF-8, a newline at the end of the file, no trailing spaces.
+- Line endings are CRLF. Git converts them only on checkout, so convert files that you create on Linux or macOS yourself, for example with GNU sed: `sed -i 's/\r*$/\r/' FILE`.
 - Opening braces go on their own line, except for empty `{ }` blocks.
 - Leave out braces only when the condition and the body are one line each. Either all branches of an `if`/`else` have braces, or none do.
 - `PascalCase` for classes, namespaces, functions and members. `camelCase` for local variables and parameters, with one `p` for each pointer level: `pTechno`, `ppTechno`.
@@ -115,7 +116,7 @@ Read [the import-from-phobos skill](.agents/skills/import-from-phobos/SKILL.md) 
 - Fields that are read from an INI file are named like the INI tag, with dots replaced by underscores.
 - An empty line before and after code blocks, and between a hook's register reads and its code.
 - In constructors, one initializer per line with the comma in front.
-- Write an address once, with a name. Do not repeat bare numbers in the code.
+- Write an address once, with a name. Do not repeat bare numbers in the code. Exception: the hook and patch macros take plain numbers, or the hook check cannot read them.
 - No C++ exceptions, no RTTI and no `dynamic_cast`. Use YRpp's `abstract_cast` for game objects.
 - Comments explain why the game needs the change, or what the replaced code did. Do not describe what the next line does.
 - Plain English in comments and documents, without em dashes.
@@ -126,10 +127,12 @@ Check the mechanical rules with:
 npx editorconfig-checker
 ```
 
+If npx cannot download the program, use `go run github.com/editorconfig-checker/editorconfig-checker/v3/cmd/editorconfig-checker@latest`.
+
 ## Commits and pull requests
 
 - Branch from `main` and name the branch after the change, such as `fix/save-button-position`. Do not name it after an AI tool.
-- Commit under the contributor's own name. Do not add AI co-author lines, "generated with" lines or links to an AI session.
+- Commit under the contributor's own name. Do not add AI co-author lines, "generated with" lines or links to an AI session. Before the first commit, check `git config user.name`, `user.email` and `commit.gpgsign`, because cloud sessions preset them for the tool.
 - Start the subject with a verb, such as "Fix the save button position". Explain the reason in the body when it is not obvious.
 - Update `README.md` and this file when your change makes them wrong.
 
