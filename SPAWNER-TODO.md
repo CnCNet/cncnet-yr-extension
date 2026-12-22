@@ -75,3 +75,4 @@ These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, 
 ## Features
 
 - [ ] `ChronoHarvDetour.cpp`: `ChronoHarvDetourDistance`, the limit for how far a Chrono Miner goes to a free refinery. Now in `src/Ext/Unit/Hooks.ChronoHarvDetour.cpp`.
+- [ ] `src/Spawner/PlacementCheck.cpp`: blocked building placements are refused on the click. Now in `src/Misc/PlacementCheck.cpp`.
