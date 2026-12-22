@@ -101,7 +101,7 @@ Players get a spawner built from the branch [`yr-build`](https://github.com/11EJ
 
 - Move only code that the public spawner lacks and that works without the spawner's own code. Anything built on a feature of the spawner, such as replays, spectator views, beacons or netcode, stays in the spawner entirely. Do not split such a feature between the two DLLs.
 - When upstream Phobos has the same feature, it is an import: take it from Phobos and not from the spawner. If that would need too much of Phobos, take the spawner's version, and credit its author as well.
-- The spawner keeps its copy until an update of the client package drops it. Until then both DLLs run the code, in either order. Check that this is safe: the first hook ends the chain, or doing the same thing twice changes nothing. If it is not, keep the code here switched off while the spawner has it.
+- The spawner keeps its copy until an update of the client package drops it. Until then both DLLs run the code, in either order. Check that this is safe: the first hook ends the chain, or doing the same thing twice changes nothing. If it is not, keep the code here switched off while the spawner has it, as `src/Perf/Perf.Detach.cpp` does.
 - Write `// TODO(spawner-copy): Delete <file> in the spawner, see SPAWNER-TODO.md.` at the top of the file and add an entry to [SPAWNER-TODO.md](SPAWNER-TODO.md).
 - Keep the copyright header of the file, and name its authors in [CREDITS.md](CREDITS.md) by hand.
 - Private code of the hardened spawner never comes here, and is not described here either.
