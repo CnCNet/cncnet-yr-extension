@@ -36,6 +36,7 @@
     <ClCompile Include="src\Misc\PlanningRouteOwners.cpp" />
     <!-- src\Perf -->
     <ClCompile Include="src\Perf\Perf.EmptyCells.cpp" />
+    <ClCompile Include="src\Perf\Perf.Weapons.cpp" />
     <ClCompile Include="src\Perf\Perf.cpp" />
     <!-- src\PhobosImports -->
     <ClCompile Include="src\PhobosImports\AIAngerOnAllies.cpp" />
