@@ -34,6 +34,8 @@
     <ClCompile Include="src\Misc\FreedSlavesOwner.cpp" />
     <ClCompile Include="src\Misc\GroupCellAction.cpp" />
     <ClCompile Include="src\Misc\PlanningRouteOwners.cpp" />
+    <!-- src\Perf -->
+    <ClCompile Include="src\Perf\Perf.cpp" />
     <!-- src\PhobosImports -->
     <ClCompile Include="src\PhobosImports\AIAngerOnAllies.cpp" />
     <ClCompile Include="src\PhobosImports\ChronoshiftNoFreeCell.cpp" />
@@ -63,6 +65,8 @@
     <!-- src -->
     <ClInclude Include="src\CnCNetYRExtension.h" />
     <ClInclude Include="src\CnCNetYRExtension.version.h" />
+    <!-- src\Perf -->
+    <ClInclude Include="src\Perf\Perf.h" />
     <!-- src\Utilities -->
     <ClInclude Include="src\Utilities\Debug.h" />
     <ClInclude Include="src\Utilities\Macro.h" />

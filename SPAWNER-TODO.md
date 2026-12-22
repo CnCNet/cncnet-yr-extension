@@ -50,3 +50,9 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.PlanningMode.cpp`, the hook 0x636CCC: units without planned orders leave the list of route owners. Now in `src/Misc/PlanningRouteOwners.cpp`.
 - [ ] `Bugfixes.GroupCellAction.cpp`: a group acts on a click when the unit chosen to speak for it cannot. Now in `src/Misc/GroupCellAction.cpp`.
 - [ ] `Bugfixes.FreedSlavesOwner.cpp`: freed slaves go to whoever destroyed their Slave Miner. Now in `src/Misc/FreedSlavesOwner.cpp`.
+
+## Speed-ups
+
+These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, `Detach`, `AStar` and `ThreatAllies`: delete their lines in `Perf.cpp` and `Perf.h` together with the file. When the public spawner gets one of the speed-ups, delete the file here instead.
+
+- [ ] `src/Perf/Perf.cpp` and `src/Perf/Perf.h`, except what starts `Perf.MapRevealer.cpp` and `ShroudTracker`: checks for the hooks of other DLLs. Do this last. `Perf.MapRevealer.cpp` stays in the spawner, because the spectator and replay views need it, and so does `Perf.CellShadow.cpp`, which the public spawner has too.
