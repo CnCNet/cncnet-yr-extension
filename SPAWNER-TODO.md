@@ -21,3 +21,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.OffMapCrash.cpp`: aircraft that are shot down outside the map finish crashing. Now in `src/PhobosImports/OffMapCrash.cpp`.
 - [ ] `Bugfixes.ParasiteLocation.cpp`: a parasite that is on the map no longer moves with its victim. Now in `src/PhobosImports/ParasiteLocation.cpp`.
 - [ ] `Bugfixes.TunnelOwnerChange.cpp`: units that change their owner inside a tunnel no longer get stuck. Now in `src/PhobosImports/TunnelOwnerChange.cpp`.
+- [ ] `Bugfixes.WallUntargetable.cpp`: units stop firing at a wall that was destroyed indirectly. Now in `src/PhobosImports/WallUntargetable.cpp`.

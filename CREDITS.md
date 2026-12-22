@@ -11,6 +11,7 @@ Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used 
 - **A parasite that is on the map no longer moves with its victim** ([source](https://github.com/Phobos-developers/Phobos/pull/2140)) - NetsuNegi, Noble Fish
 - **Aircraft that are shot down outside the map finish crashing** ([source](https://github.com/Phobos-developers/Phobos/pull/2149)) - RAZER, TaranDahl
 - **The mouse cursor moves more than 60 times a second** ([source](https://github.com/Phobos-developers/Phobos/pull/1758)) - Fridge
+- **Units stop firing at a wall that was destroyed indirectly** ([source](https://github.com/Phobos-developers/Phobos/pull/1861)) - NetsuNegi, Noble Fish
 - **Units that change their owner inside a tunnel no longer get stuck** ([source](https://github.com/Phobos-developers/Phobos/pull/2238)) - NetsuNegi
 
 <!-- end of imports -->
