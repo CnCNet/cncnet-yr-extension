@@ -30,6 +30,7 @@
     <ClCompile Include="src\PhobosImports\SellWallCursor.cpp" />
     <ClCompile Include="src\PhobosImports\SonicWaveMargin.cpp" />
     <ClCompile Include="src\PhobosImports\TunnelOwnerChange.cpp" />
+    <ClCompile Include="src\PhobosImports\VoxelCacheSize.cpp" />
     <ClCompile Include="src\PhobosImports\WallUntargetable.cpp" />
     <ClCompile Include="src\PhobosImports\WavePolygonOverflow.cpp" />
     <!-- src\Utilities -->

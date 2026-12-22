@@ -16,6 +16,7 @@ Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used 
 - **No crash when the firer of a wave is right above or below its target** ([source](https://github.com/Phobos-developers/Phobos/pull/2476)) - JerryDing07
 - **No sell cursor for a vehicle that overlaps a wall** ([source](https://github.com/Phobos-developers/Phobos/pull/2109)) - RAZER, Starkku
 - **The mouse cursor moves more than 60 times a second** ([source](https://github.com/Phobos-developers/Phobos/pull/1758)) - Fridge
+- **The voxel cache holds 128 MB instead of 4 MB** ([source](https://github.com/Phobos-developers/Phobos/commit/4038de41c9518c97da25ac73abab91be2a20a9fe)) - Ollerus (Coronia), CrimRecya
 - **Units stop firing at a wall that was destroyed indirectly** ([source](https://github.com/Phobos-developers/Phobos/pull/1861)) - NetsuNegi, Noble Fish
 - **Units that change their owner inside a tunnel no longer get stuck** ([source](https://github.com/Phobos-developers/Phobos/pull/2238)) - NetsuNegi
 
