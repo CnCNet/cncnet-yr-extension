@@ -45,3 +45,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.WarFactoryTether.cpp`: war factories are no longer blocked by a unit that got an order while leaving. Now in `src/Ext/Unit/Hooks.WarFactoryTether.cpp`. The spawner in the client package still lacks commit 27291530. Its hook runs first, so that part has no effect yet.
 - [ ] `Bugfixes.ApproachTargetBridge.cpp`: units keep their target when they drive onto a bridge. Now in `src/Ext/Foot/Hooks.ApproachTargetBridge.cpp`.
 - [ ] `Bugfixes.ClickDestination.cpp`: clicks on unreachable ground go to the nearest reachable cell. Now in `src/Ext/Foot/Hooks.ClickDestination.cpp`.
+- [ ] `Bugfixes.FreeUnitPlacement.cpp`: a refinery's free miner is placed nearby when its cell is taken. Now in `src/Ext/Building/Hooks.FreeUnitPlacement.cpp`.

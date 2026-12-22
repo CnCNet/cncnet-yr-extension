@@ -47,6 +47,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - War factories are no longer blocked by a unit that got an order while leaving (`src/Ext/Unit/Hooks.WarFactoryTether.cpp`)
   - Units keep their target when they drive onto a bridge (`src/Ext/Foot/Hooks.ApproachTargetBridge.cpp`)
   - Clicks on unreachable ground go to the nearest reachable cell (`src/Ext/Foot/Hooks.ClickDestination.cpp`)
+  - A refinery's free miner is placed nearby when its cell is taken (`src/Ext/Building/Hooks.FreeUnitPlacement.cpp`)
 
 ## Code and files the project started with
 
