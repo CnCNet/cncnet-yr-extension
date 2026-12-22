@@ -66,3 +66,4 @@ These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, 
 - [ ] `src/Perf/Perf.HealthPips.cpp`: faster health pips.
 - [ ] `src/Perf/Perf.LightRedraw.cpp`: only the lit area is redrawn when a light changes.
 - [ ] `src/Perf/Perf.LightRetint.cpp`: tile drawers are kept when a trigger changes the lighting.
+- [ ] `src/Perf/Perf.Spotlight.cpp`: faster spotlights.
