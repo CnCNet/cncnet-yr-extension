@@ -11,6 +11,7 @@ Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used 
 - **A parasite that is on the map no longer moves with its victim** ([source](https://github.com/Phobos-developers/Phobos/pull/2140)) - NetsuNegi, Noble Fish
 - **AI players without an enemy no longer pick an ally** ([source](https://github.com/Phobos-developers/Phobos/pull/1510)) - TaranDahl
 - **Aircraft that are shot down outside the map finish crashing** ([source](https://github.com/Phobos-developers/Phobos/pull/2149)) - RAZER, TaranDahl
+- **Chronoshifted units stay where they are when there is no free cell** ([source](https://github.com/Phobos-developers/Phobos/pull/2080)) - NetsuNegi, offset corrected by RAZER for the CnCNet Spawner
 - **Every miner next to its refinery goes back to work, not only Chrono Miners** ([source](https://github.com/Phobos-developers/Phobos/pull/2156)) - TaranDahl
 - **Infantry walking through a cell with a tree no longer blocks it for other players** ([source](https://github.com/Phobos-developers/Phobos/pull/1885)) - TaranDahl, adapted by RAZER for the CnCNet Spawner
 - **Miners keep looking for ore when their field runs out** ([source](https://github.com/Phobos-developers/Phobos/pull/2157)) - TaranDahl
