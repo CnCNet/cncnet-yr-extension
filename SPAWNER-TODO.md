@@ -64,3 +64,4 @@ These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, 
 - [ ] `src/Perf/Perf.Blitters.cpp`: faster blitters.
 - [ ] `src/Perf/Perf.FillRectTrans.cpp`: faster translucent rectangles.
 - [ ] `src/Perf/Perf.HealthPips.cpp`: faster health pips.
+- [ ] `src/Perf/Perf.LightRedraw.cpp`: only the lit area is redrawn when a light changes.
