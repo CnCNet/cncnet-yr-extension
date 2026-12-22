@@ -28,6 +28,7 @@
     <ClCompile Include="src\PhobosImports\SonicWaveMargin.cpp" />
     <ClCompile Include="src\PhobosImports\TunnelOwnerChange.cpp" />
     <ClCompile Include="src\PhobosImports\WallUntargetable.cpp" />
+    <ClCompile Include="src\PhobosImports\WavePolygonOverflow.cpp" />
     <!-- src\Utilities -->
     <ClCompile Include="src\Utilities\Debug.cpp" />
     <ClCompile Include="src\Utilities\Patch.cpp" />
