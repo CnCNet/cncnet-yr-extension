@@ -21,6 +21,8 @@
   <ItemGroup>
     <!-- src -->
     <ClCompile Include="src\CnCNetYRExtension.cpp" />
+    <!-- src\PhobosImports -->
+    <ClCompile Include="src\PhobosImports\MouseInterval.cpp" />
     <!-- src\Utilities -->
     <ClCompile Include="src\Utilities\Debug.cpp" />
     <ClCompile Include="src\Utilities\Patch.cpp" />

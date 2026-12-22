@@ -17,4 +17,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 
 ## Imports from Phobos
 
-Nothing has moved yet.
+- [ ] `Bugfixes.MouseInterval.cpp`: the mouse cursor moves more than 60 times a second. Now in `src/PhobosImports/MouseInterval.cpp`. Then delete the `Overlap` line here as well.
