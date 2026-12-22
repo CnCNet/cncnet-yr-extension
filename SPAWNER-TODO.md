@@ -32,3 +32,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.SpawnedCommands.cpp`: spawned, enslaved and berserk units ignore the orders of their player. Now in `src/PhobosImports/EventControllability.cpp`.
 - [ ] `Observers.Visibility.cpp`, the last hook (0x438D44) with its comment: observers see the Crazy Ivan bombs of all players. Now in `src/PhobosImports/ObserverBombVisibility.cpp`.
 - [ ] `Bugfixes.SellOnWall.cpp`, the hook 0x4C6F55: sell events for units that cannot be sold are ignored. Now in `src/PhobosImports/SellEventCheck.cpp`.
+- [ ] `Bugfixes.TreeCellInfantryOwner.cpp`: infantry walking through a cell with a tree no longer blocks it for other players. Now in `src/PhobosImports/TreeCellInfantryOwner.cpp`.
