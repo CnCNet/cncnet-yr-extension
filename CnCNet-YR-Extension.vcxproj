@@ -46,6 +46,7 @@
     <ClCompile Include="src\Perf\Perf.Spotlight.cpp" />
     <ClCompile Include="src\Perf\Perf.ThreatAllies.cpp" />
     <ClCompile Include="src\Perf\Perf.TileBlit.cpp" />
+    <ClCompile Include="src\Perf\Perf.VoxelShadowMask.cpp" />
     <ClCompile Include="src\Perf\Perf.Weapons.cpp" />
     <ClCompile Include="src\Perf\Perf.cpp" />
     <!-- src\PhobosImports -->

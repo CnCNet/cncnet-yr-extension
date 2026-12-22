@@ -68,3 +68,4 @@ These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, 
 - [ ] `src/Perf/Perf.LightRetint.cpp`: tile drawers are kept when a trigger changes the lighting.
 - [ ] `src/Perf/Perf.Spotlight.cpp`: faster spotlights.
 - [ ] `src/Perf/Perf.TileBlit.cpp`: faster terrain tiles.
+- [ ] `src/Perf/Perf.VoxelShadowMask.cpp`: faster masked shadows. The public spawner has an open pull request with the same code, number 127. If it is merged, delete the file here instead.
