@@ -29,3 +29,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.SellOnWall.cpp`, the hook 0x692AD6: no sell cursor for a vehicle that overlaps a wall. Now in `src/PhobosImports/SellWallCursor.cpp`.
 - [ ] `src/Perf/Perf.VoxelShadowCache.cpp`, the patch 0x40F271 at the end: the voxel cache holds 128 MB instead of 4 MB. Now in `src/PhobosImports/VoxelCacheSize.cpp`.
 - [ ] `Bugfixes.AIEnemySelection.cpp`, the hook 0x4FD616: AI players without an enemy no longer pick an ally. Now in `src/PhobosImports/AIAngerOnAllies.cpp`.
+- [ ] `Bugfixes.SpawnedCommands.cpp`: spawned, enslaved and berserk units ignore the orders of their player. Now in `src/PhobosImports/EventControllability.cpp`.
