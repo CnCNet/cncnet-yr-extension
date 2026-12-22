@@ -34,6 +34,10 @@ trim_trailing_whitespace = unset
 indent_style = unset
 indent_size = unset
 
+# Visual Studio writes solution files with a byte order mark
+[*.sln]
+charset = utf-8-bom
+
 [.vsconfig]
 indent_style = space
 indent_size = 2

@@ -1,0 +1,42 @@
+# Credits
+
+This page names the people whose work is part of CnCNet-YR. Everything that comes from another project is credited here.
+
+## Features imported from Phobos
+
+Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used here until the CnCNet YR client package ships them. The names come from the Phobos changelog, its [credits page](https://github.com/Phobos-developers/Phobos/blob/develop/CREDITS.md), its commits and its source comments.
+
+<!-- imports -->
+
+Nothing is imported at the moment.
+
+<!-- end of imports -->
+
+This list is filled by `check_imports.py --credits` from the comments in `src/PhobosImports/`. Change the credits there.
+
+## Code and files the project started with
+
+From [Phobos](https://github.com/Phobos-developers/Phobos), licensed under the GPL v3:
+
+- **Belonit (Gluk-v48)**:
+  - Memory patches and patch macros (`src/Utilities/Patch.*`, `src/Utilities/Macro.h`)
+  - Project files, version resource and editor settings
+- **Kerbiter (Metadorius)**:
+  - Build scripts, editor settings and code style
+  - The layout of the README
+- **ZivDero** - patch macros for jumps to functions
+- **Otamaa (Fahroni, BoredEXE)** - macros for values at fixed addresses (`Make_Global`, `Make_Pointer`)
+- **Noble Fish** - parts of the project files
+- **TaranDahl (航味麻酱)** - the list of Ares hooks, with Noble Fish
+
+From the [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner), licensed under the GPL v3, Copyright (C) 2022-present CnCNet:
+
+- **Belonit (Gluk-v48)** - build and release workflows, project files, the version resource and the hook that logs the version at startup
+- **Kerbiter (Metadorius)** - parts of the workflows and the project files
+- **shmocz** - a fix for applying memory patches (`Patch::Apply`)
+
+From other projects:
+
+- **[Ares developers](https://github.com/Ares-Developers)** - the original YRpp and Syringe, and the hooks that our list describes
+- **[YRpp](https://github.com/Phobos-developers/YRpp) contributors** - the description of the game's classes and functions, used as a submodule
+- **Microsoft** - [vswhere](https://github.com/microsoft/vswhere) (`scripts/vswhere.exe`), licensed under the [MIT License](scripts/vswhere.LICENSE.txt)
