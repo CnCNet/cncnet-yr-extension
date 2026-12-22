@@ -25,6 +25,7 @@
     <ClCompile Include="src\PhobosImports\MouseInterval.cpp" />
     <ClCompile Include="src\PhobosImports\OffMapCrash.cpp" />
     <ClCompile Include="src\PhobosImports\ParasiteLocation.cpp" />
+    <ClCompile Include="src\PhobosImports\TunnelOwnerChange.cpp" />
     <!-- src\Utilities -->
     <ClCompile Include="src\Utilities\Debug.cpp" />
     <ClCompile Include="src\Utilities\Patch.cpp" />
