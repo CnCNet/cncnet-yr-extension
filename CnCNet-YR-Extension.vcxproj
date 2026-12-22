@@ -24,6 +24,7 @@
     <!-- src\PhobosImports -->
     <ClCompile Include="src\PhobosImports\AIAngerOnAllies.cpp" />
     <ClCompile Include="src\PhobosImports\ChronoshiftNoFreeCell.cpp" />
+    <ClCompile Include="src\PhobosImports\DeployedInfantryDamage.cpp" />
     <ClCompile Include="src\PhobosImports\EventControllability.cpp" />
     <ClCompile Include="src\PhobosImports\MinersKeepHarvesting.cpp" />
     <ClCompile Include="src\PhobosImports\MinersReturnFromGuard.cpp" />
