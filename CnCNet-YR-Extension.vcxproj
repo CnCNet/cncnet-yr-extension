@@ -34,6 +34,7 @@
     <!-- src\Misc -->
     <ClCompile Include="src\Misc\FreedSlavesOwner.cpp" />
     <ClCompile Include="src\Misc\GroupCellAction.cpp" />
+    <ClCompile Include="src\Misc\PlacementCheck.cpp" />
     <ClCompile Include="src\Misc\PlanningRouteOwners.cpp" />
     <!-- src\Perf -->
     <ClCompile Include="src\Perf\Perf.AStar.cpp" />
