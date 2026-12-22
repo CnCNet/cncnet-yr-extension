@@ -40,6 +40,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - The check for the spots that trees take (`src/PhobosImports/TreeCellInfantryOwner.cpp`)
   - The hook (`src/PhobosImports/TreeDisguiseInsignia.cpp`)
   - The hook that takes out the jump of Phobos (`src/PhobosImports/DeployedInfantryDamage.cpp`)
+  - AI players pick the closest enemy (`src/Ext/House/Hooks.AIEnemySelection.cpp`), based on a fix by TaranDahl in Phobos
 
 ## Code and files the project started with
 
