@@ -1,72 +1,89 @@
 # CnCNet-YR
 
-A Yuri's Revenge engine extension, built as `CnCNet-YR.dll`. It is loaded by Syringe next to [Ares](https://github.com/Ares-Developers/Ares), [Phobos](https://github.com/Phobos-developers/Phobos) and the [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner), and replaces none of them.
+[![Nightly Build](https://github.com/CnCRAZER/CnCNet-YR/actions/workflows/nightly.yml/badge.svg?branch=main)](https://github.com/CnCRAZER/CnCNet-YR/actions/workflows/nightly.yml)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE.md)
 
-This is a clean starting point. The DLL loads and logs its version. It does not change the game yet.
+...is an engine extension for Yuri's Revenge, based on [YRpp](https://github.com/Phobos-developers/YRpp) and [SyringeEx](https://github.com/Phobos-developers/SyringeEx) to allow injecting code. It is built as `CnCNet-YR.dll` and is meant to be loaded alongside [Ares](https://github.com/Ares-Developers/Ares), [Phobos](https://github.com/Phobos-developers/Phobos) and the [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) rather than to replace them.
 
-## Installation
+> **Note**
+> This is a clean starting point. The DLL loads and logs its version, and does not change the game yet.
 
-1. Set up the game folder with Ares, Phobos, the CnCNet Spawner and [SyringeEx](https://github.com/Phobos-developers/SyringeEx), which Phobos requires.
-2. Copy `CnCNet-YR.dll` into the same folder as `gamemd.exe`. Copy `CnCNet-YR.pdb` too if you want readable crash dumps.
-3. Launch the game through Syringe as usual. Syringe loads every compatible DLL in the folder.
+EA has not endorsed and does not support this product.
 
-To check that it loaded, look for `Recognized DLL: "CnCNet-YR.dll"` in `syringe.log`. If you start the game with `-LOG`, the DLL's version also appears in the log Ares writes to the `debug` folder.
+Downloads
+---------
+
+You can choose one of the following:
+- [Releases](https://github.com/CnCRAZER/CnCNet-YR/releases) (none published yet)
+- [Latest nightly build](https://github.com/CnCRAZER/CnCNet-YR/actions/workflows/nightly.yml?query=branch%3Amain) of the `main` branch
+- Nightly builds of individual changes, from the checks of their [pull request](https://github.com/CnCRAZER/CnCNet-YR/pulls)
+
+### Note on nightly builds
+
+Nightly builds are for testing, so please don't redistribute them. Their version shows the commit and branch they were built from. GitHub builds one for every pull request and every push to `main`: open the workflow run and download the artifact at the bottom of the page. You need to be signed in to GitHub.
+
+Installation and Usage
+----------------------
+
+0. Set up the game folder with Ares, Phobos and the CnCNet Spawner. Phobos requires [SyringeEx](https://github.com/Phobos-developers/SyringeEx/releases) (v0.1.0.2 or newer), so use its `Syringe.exe`.
+1. Obtain `CnCNet-YR.dll` and `CnCNet-YR.pdb` from one of the [downloads](#downloads) above.
+2. Place both files in the game folder, where your `gamemd.exe` is located. The PDB is optional and makes crash dumps readable.
+3. Launch the game as usual, through your client or with `Syringe.exe "gamemd.exe" [command line arguments for gamemd.exe]`. Syringe loads every compatible DLL in the folder.
 
 If your launcher passes `-i=` options to Syringe, only the DLLs it names are loaded. Add `-i=CnCNet-YR.dll` after the others.
 
-## Building
+### How to check that it is loaded
 
-You need Visual Studio 2022 or its Build Tools, with the components listed in `.vsconfig`.
+- `syringe.log` contains `Recognized DLL: "CnCNet-YR.dll"`.
+- If you start the game with `-LOG`, the version also appears in the log that Ares writes to the `debug` folder.
 
-```
-git clone --recurse-submodules https://github.com/CnCRAZER/CnCNet-YR.git
-```
+Building manually
+-----------------
 
-Then open `CnCNet-YR.sln`, or run one of the scripts:
+0. Install **Visual Studio** (2022 is minimum) with the dependencies listed in `.vsconfig`. It prompts you to install missing ones when you open the project. **VS Build Tools** with the same dependencies are enough if you only use the command line scripts.
+1. Clone this repo recursively, which also clones YRpp: `git clone --recurse-submodules https://github.com/CnCRAZER/CnCNet-YR.git`. If you already cloned without recursion, run `git submodule update --init --recursive`.
+2. To build the extension:
+   - in Visual Studio: open `CnCNet-YR.sln` and build it (`Debug` build config is recommended);
+   - barebones: run `scripts\build_debug.bat`.
+3. Upon build completion the resulting `CnCNet-YR.dll` and `CnCNet-YR.pdb` are placed in the subfolder named after the build config.
 
-| Configuration | Script | Use |
+| Build config | Script | Use |
 | --- | --- | --- |
-| Debug | `scripts\build_debug.bat` | Local development, not optimized |
-| Nightly | `scripts\build_nightly.bat` | Test builds, marked with the commit they were built from |
-| Release | `scripts\build_release.bat` | Published versions |
+| `Debug` | `scripts\build_debug.bat` | Local development, not optimized |
+| `Nightly` | `scripts\build_nightly.bat` | Test builds, marked with the commit they were built from |
+| `Release` | `scripts\build_release.bat` | Published versions |
 
-The DLL is written to a folder named after the configuration.
+### Publishing a release
 
-GitHub builds a Nightly for every pull request and every push to `main`, and attaches the DLL to the run. Publishing a GitHub release builds the Release configuration and attaches it as a zip. Set the version in `src/CnCNetYR.version.h` before you publish.
+Set the version in `src/CnCNetYR.version.h`, then publish a release on GitHub. The Release configuration is built and attached to it as a zip.
 
-## Project structure
+Contributing
+------------
+
+[AGENTS.md](AGENTS.md) describes the project layout, how to write hooks, the code format and what a pull request needs. It is written for AI coding agents, which pick it up automatically, and is just as useful to people who are new to the code.
+
+Ares, Phobos and the Spawner change the same game code, so check every new hook against theirs:
 
 ```
-CnCNet-YR.sln, .vcxproj, .props    Visual Studio solution, file list and compiler settings
-YRpp/                              Game class definitions (submodule)
-scripts/                           Build scripts
-src/
-  CnCNetYR.cpp, .h                 DLL entry point and startup hooks
-  CnCNetYR.version.h, version.rc   Version numbers and file properties
-  Utilities/                       Logging, memory patches and hook macros
+python .agents/skills/check-hooks/check_hooks.py
 ```
 
-New code follows the Phobos layout. Create these folders when they are first needed:
+The [check-hooks guide](.agents/skills/check-hooks/SKILL.md) explains the results.
 
-| Folder | Contents |
-| --- | --- |
-| `src/Ext/<ClassName>/` | Extensions of game classes, with `Body.h`, `Body.cpp` and `Hooks.cpp` |
-| `src/New/` | New types and entities |
-| `src/Misc/` | Hooks that belong to no single class |
+Credits
+-------
 
-Add every new source file to `CnCNet-YR.vcxproj`.
+- **[Phobos contributors](https://github.com/Phobos-developers/Phobos/blob/develop/CREDITS.md)** - the project layout, build files, code style and parts of the source code, the list of Ares hooks, YRpp and SyringeEx
+- **[CnCNet Spawner contributors](https://github.com/CnCNet/yrpp-spawner)** - parts of the build files and source code, Copyright (C) 2022-present CnCNet
+- **[Ares contributors](https://github.com/Ares-Developers)** - the original YRpp and Syringe
 
-## Working alongside the other DLLs
+Legal and License
+-----------------
 
-Ares, Phobos and the Spawner patch the same game, so check what they already use before you pick an address. Phobos and the Spawner are open source, and Phobos lists the Ares 3.0p1 hooks in `.agents/skills/check-hooks/ares_3.0p1_hooks.cpp`.
+[![GPL v3](https://www.gnu.org/graphics/gplv3-127x51.png)](https://opensource.org/license/GPL-3.0)
 
-- Several DLLs can hook one address. Syringe calls their hooks in turn until one returns something other than `0`, and the hooks after that one are skipped.
-- `DEFINE_PATCH` and `DEFINE_JUMP` overwrite game code directly. Do not use them on bytes that another DLL hooks or patches.
+CnCNet-YR is an unofficial community project to extend the Red Alert 2 Yuri's Revenge engine. It is licensed under the [GNU General Public License v3](LICENSE.md), like the projects it is based on.
 
-## License and credits
+As a modification, the project complies with [EA C&C modding guidelines](https://www.ea.com/games/command-and-conquer/command-and-conquer-remastered/news/modding-faq). Should there be a conflict between the project's license and the modding guidelines, the guidelines take precedence.
 
-Licensed under the [GNU General Public License v3](LICENSE.md).
-
-The project layout, build files and source code are adapted from Phobos by the Phobos contributors and from the CnCNet Spawner, Copyright (C) 2022-present CnCNet, both under the same license. [YRpp](https://github.com/Phobos-developers/YRpp) and Syringe come from the Ares and Phobos projects.
-
-This is an unofficial community project. It is not affiliated with or endorsed by Electronic Arts.
+This project has no direct affiliation with Electronic Arts Inc. Command & Conquer, Command & Conquer Red Alert 2, Command & Conquer Yuri's Revenge are registered trademarks of Electronic Arts Inc. All Rights Reserved.
