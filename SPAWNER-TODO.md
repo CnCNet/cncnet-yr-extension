@@ -30,3 +30,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `src/Perf/Perf.VoxelShadowCache.cpp`, the patch 0x40F271 at the end: the voxel cache holds 128 MB instead of 4 MB. Now in `src/PhobosImports/VoxelCacheSize.cpp`.
 - [ ] `Bugfixes.AIEnemySelection.cpp`, the hook 0x4FD616: AI players without an enemy no longer pick an ally. Now in `src/PhobosImports/AIAngerOnAllies.cpp`.
 - [ ] `Bugfixes.SpawnedCommands.cpp`: spawned, enslaved and berserk units ignore the orders of their player. Now in `src/PhobosImports/EventControllability.cpp`.
+- [ ] `Observers.Visibility.cpp`, the last hook (0x438D44) with its comment: observers see the Crazy Ivan bombs of all players. Now in `src/PhobosImports/ObserverBombVisibility.cpp`.

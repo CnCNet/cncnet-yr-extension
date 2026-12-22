@@ -16,6 +16,7 @@ Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used 
 - **No crash when a sonic wave is drawn near the top of the screen** ([source](https://github.com/Phobos-developers/Phobos/pull/2474)) - JerryDing07, NetsuNegi
 - **No crash when the firer of a wave is right above or below its target** ([source](https://github.com/Phobos-developers/Phobos/pull/2476)) - JerryDing07
 - **No sell cursor for a vehicle that overlaps a wall** ([source](https://github.com/Phobos-developers/Phobos/pull/2109)) - RAZER, Starkku
+- **Observers see the Crazy Ivan bombs of all players** ([source](https://github.com/Phobos-developers/Phobos/commit/83adabfb48ae426b2aa906386b608abcadea8144)) - NetsuNegi, Noble Fish, Ollerus (Coronia)
 - **Spawned, enslaved and berserk units ignore the orders of their player** ([source](https://github.com/Phobos-developers/Phobos/pull/2311)) - TaranDahl, Noble Fish
 - **The mouse cursor moves more than 60 times a second** ([source](https://github.com/Phobos-developers/Phobos/pull/1758)) - Fridge
 - **The voxel cache holds 128 MB instead of 4 MB** ([source](https://github.com/Phobos-developers/Phobos/commit/4038de41c9518c97da25ac73abab91be2a20a9fe)) - Ollerus (Coronia), CrimRecya

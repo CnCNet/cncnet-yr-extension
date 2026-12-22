@@ -27,6 +27,7 @@
     <ClCompile Include="src\PhobosImports\MinersKeepHarvesting.cpp" />
     <ClCompile Include="src\PhobosImports\MinersReturnFromGuard.cpp" />
     <ClCompile Include="src\PhobosImports\MouseInterval.cpp" />
+    <ClCompile Include="src\PhobosImports\ObserverBombVisibility.cpp" />
     <ClCompile Include="src\PhobosImports\OffMapCrash.cpp" />
     <ClCompile Include="src\PhobosImports\ParasiteLocation.cpp" />
     <ClCompile Include="src\PhobosImports\SellWallCursor.cpp" />
