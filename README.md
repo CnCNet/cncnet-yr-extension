@@ -1,6 +1,6 @@
 # CnCNet-YR-Extension
 
-[![Nightly Build](https://github.com/CnCRAZER/CnCNet-YR-Extension/actions/workflows/nightly.yml/badge.svg?branch=main)](https://github.com/CnCRAZER/CnCNet-YR-Extension/actions/workflows/nightly.yml)
+[![Nightly Build](https://github.com/CnCRAZER/cncnet-yr-extension/actions/workflows/nightly.yml/badge.svg?branch=main)](https://github.com/CnCRAZER/cncnet-yr-extension/actions/workflows/nightly.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE.md)
 
 ...is an engine extension for Yuri's Revenge, based on [YRpp](https://github.com/Phobos-developers/YRpp) and [SyringeEx](https://github.com/Phobos-developers/SyringeEx) to allow injecting code. It is built as `CnCNet-YR-Extension.dll` and is meant to be loaded alongside [Ares](https://github.com/Ares-Developers/Ares), [Phobos](https://github.com/Phobos-developers/Phobos) and the [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) rather than to replace them.
@@ -14,9 +14,9 @@ Downloads
 ---------
 
 You can choose one of the following:
-- [Releases](https://github.com/CnCRAZER/CnCNet-YR-Extension/releases) (none published yet)
-- [Latest nightly build](https://github.com/CnCRAZER/CnCNet-YR-Extension/actions/workflows/nightly.yml?query=branch%3Amain) of the `main` branch
-- Nightly builds of individual changes, from the checks of their [pull request](https://github.com/CnCRAZER/CnCNet-YR-Extension/pulls)
+- [Releases](https://github.com/CnCRAZER/cncnet-yr-extension/releases) (none published yet)
+- [Latest nightly build](https://github.com/CnCRAZER/cncnet-yr-extension/actions/workflows/nightly.yml?query=branch%3Amain) of the `main` branch
+- Nightly builds of individual changes, from the checks of their [pull request](https://github.com/CnCRAZER/cncnet-yr-extension/pulls)
 
 ### Note on nightly builds
 
@@ -41,7 +41,7 @@ Building manually
 -----------------
 
 0. Install **Visual Studio** (2022 is minimum) with the dependencies listed in `.vsconfig`. It prompts you to install missing ones when you open the project. **VS Build Tools** with the same dependencies are enough if you only use the command line scripts.
-1. Clone this repo recursively, which also clones YRpp: `git clone --recurse-submodules https://github.com/CnCRAZER/CnCNet-YR-Extension.git`. If you already cloned without recursion, run `git submodule update --init --recursive`.
+1. Clone this repo recursively, which also clones YRpp: `git clone --recurse-submodules https://github.com/CnCRAZER/cncnet-yr-extension.git`. If you already cloned without recursion, run `git submodule update --init --recursive`.
 2. To build the extension:
    - in Visual Studio: open `CnCNet-YR-Extension.sln` and build it (`Debug` build config is recommended);
    - barebones: run `scripts\build_debug.bat`.
