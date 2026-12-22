@@ -30,6 +30,8 @@
     <ClCompile Include="src\Ext\Rules\Hooks.AIDifficultyLists.cpp" />
     <ClCompile Include="src\Ext\Unit\Hooks.StuckCheckHeadOn.cpp" />
     <ClCompile Include="src\Ext\Unit\Hooks.WarFactoryTether.cpp" />
+    <!-- src\Misc -->
+    <ClCompile Include="src\Misc\PlanningRouteOwners.cpp" />
     <!-- src\PhobosImports -->
     <ClCompile Include="src\PhobosImports\AIAngerOnAllies.cpp" />
     <ClCompile Include="src\PhobosImports\ChronoshiftNoFreeCell.cpp" />

@@ -49,6 +49,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Clicks on unreachable ground go to the nearest reachable cell (`src/Ext/Foot/Hooks.ClickDestination.cpp`)
   - A refinery's free miner is placed nearby when its cell is taken (`src/Ext/Building/Hooks.FreeUnitPlacement.cpp`)
   - Units continue their planned route when one of its orders is refused (`src/Ext/Event/Hooks.RefusedPlannedOrder.cpp`)
+  - Units without planned orders leave the list of route owners (`src/Misc/PlanningRouteOwners.cpp`)
 
 ## Code and files the project started with
 

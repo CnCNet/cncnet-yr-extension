@@ -47,3 +47,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.ClickDestination.cpp`: clicks on unreachable ground go to the nearest reachable cell. Now in `src/Ext/Foot/Hooks.ClickDestination.cpp`.
 - [ ] `Bugfixes.FreeUnitPlacement.cpp`: a refinery's free miner is placed nearby when its cell is taken. Now in `src/Ext/Building/Hooks.FreeUnitPlacement.cpp`.
 - [ ] `Bugfixes.PlanningMode.cpp`, the hook 0x4C7225: units continue their planned route when one of its orders is refused. Now in `src/Ext/Event/Hooks.RefusedPlannedOrder.cpp`.
+- [ ] `Bugfixes.PlanningMode.cpp`, the hook 0x636CCC: units without planned orders leave the list of route owners. Now in `src/Misc/PlanningRouteOwners.cpp`.
