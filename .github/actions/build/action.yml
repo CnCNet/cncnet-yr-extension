@@ -32,6 +32,7 @@ runs:
       name: ${{ inputs.artifact-name }}
       path: |
         LICENSE.md
+        CREDITS.md
         ${{ inputs.build-config }}/CnCNet-YR.dll
         ${{ inputs.build-config }}/CnCNet-YR.pdb
       if-no-files-found: error

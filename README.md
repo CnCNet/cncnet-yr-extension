@@ -55,7 +55,7 @@ Building manually
 
 ### Publishing a release
 
-Run `python .agents/skills/import-from-phobos/check_imports.py` to see whether an import has to go first. Set the version in `src/CnCNetYR.version.h`, then publish a release on GitHub. The Release configuration is built and attached to it as a zip.
+Run `python .agents/skills/import-from-phobos/check_imports.py` to see whether an import has to go first. Set the version in `src/CnCNetYR.version.h`, then publish a release on GitHub. The Release configuration is built and attached to it as a zip, together with the license and the credits. If the release notes mention an imported feature, name Phobos and its authors there too.
 
 Contributing
 ------------
@@ -73,14 +73,12 @@ The [check-hooks guide](.agents/skills/check-hooks/SKILL.md) explains the result
 
 ### Features from newer Phobos versions
 
-The [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package) decides which Phobos players get. A feature that upstream Phobos has and that version lacks may be imported here until the package catches up. Every import is marked with a TODO. GitHub compares them with the client package every day and opens an issue when it is time to remove them. The [import guide](.agents/skills/import-from-phobos/SKILL.md) has the details.
+The [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package) decides which Phobos players get. A feature that upstream Phobos has and that version lacks may be imported here until the package catches up. Every import is marked with a TODO and credits its authors. GitHub compares them with the client package every day and opens an issue when it is time to remove them. The [import guide](.agents/skills/import-from-phobos/SKILL.md) has the details.
 
 Credits
 -------
 
-- **[Phobos contributors](https://github.com/Phobos-developers/Phobos/blob/develop/CREDITS.md)** - the project layout, build files, code style and parts of the source code, the list of Ares hooks, YRpp and SyringeEx
-- **[CnCNet Spawner contributors](https://github.com/CnCNet/yrpp-spawner)** - parts of the build files and source code, Copyright (C) 2022-present CnCNet
-- **[Ares contributors](https://github.com/Ares-Developers)** - the original YRpp and Syringe
+CnCNet-YR builds on the work of the [Phobos](https://github.com/Phobos-developers/Phobos), [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) and [Ares](https://github.com/Ares-Developers) contributors. [CREDITS.md](CREDITS.md) names the authors of everything that comes from another project, including each feature imported from Phobos.
 
 Legal and License
 -----------------

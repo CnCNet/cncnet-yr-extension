@@ -10,9 +10,10 @@ CnCNet-YR is a C++20 engine extension for Command & Conquer: Yuri's Revenge. It 
 
 1. **Work next to the other DLLs.** Every change must run with Ares, Phobos and the CnCNet Spawner loaded. Run the hook check below for every hook or patch you add, move or remove.
 2. **Do not port code in, with one exception.** The repository starts clean on purpose. Do not copy features from Ares, the Spawner or CnCNet-DLL-for-Ares. A feature of upstream Phobos may be imported as long as the [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package) ships a Phobos without it. See [Imports from Phobos](#imports-from-phobos).
-3. **Do not guess about the game.** Addresses, instruction boundaries, registers and stack offsets come from a disassembly of `gamemd.exe` 1.001 or from code that is known to work. If you have no disassembly, say which facts you could not verify.
-4. **Never commit game files**, such as `gamemd.exe`, MIX archives or disassembly databases.
-5. **Keep changes small.** One feature or fix per pull request, with no unrelated cleanup.
+3. **Credit the authors.** Name the people behind everything that comes from another project in [CREDITS.md](CREDITS.md), and keep the copyright notices and author comments of their code. See [Credits](#credits).
+4. **Do not guess about the game.** Addresses, instruction boundaries, registers and stack offsets come from a disassembly of `gamemd.exe` 1.001 or from code that is known to work. If you have no disassembly, say which facts you could not verify.
+5. **Never commit game files**, such as `gamemd.exe`, MIX archives or disassembly databases.
+6. **Keep changes small.** One feature or fix per pull request, with no unrelated cleanup.
 
 ## Building
 
@@ -86,9 +87,15 @@ The first command compares all hooks and patches in `src/` with lists made from 
 
 Read [the import-from-phobos skill](.agents/skills/import-from-phobos/SKILL.md) before you copy anything from Phobos. In short:
 
-- Each imported feature gets its own file or folder in `src/PhobosImports/`, and starts with a `TODO(phobos-import)` comment that names the feature, its source and the Phobos build it is missing in. `check_imports.py --new` prints that comment.
+- Each imported feature gets its own file or folder in `src/PhobosImports/`, and starts with a `TODO(phobos-import)` comment that names the feature, its source, its authors and the Phobos build it is missing in. `check_imports.py --new` prints that comment, and `find_credits.py` lists the authors.
 - Keep the hook names, INI tags and behavior of Phobos. An import can only add to the shipped Phobos, not change what it does.
 - GitHub compares the imports with the client package every day. When the package has a feature itself, it opens an issue with the imports to remove. Treat that issue as work to do: tell the maintainer when you see it, and remove the imports in a pull request of their own.
+
+### Credits
+
+- An import names its authors in the `Credits` line of its comment. `check_imports.py --credits` copies them to `CREDITS.md`. The pull request check fails when the line names nobody, when it leaves out a name from the comments in the imported code, or when `CREDITS.md` is out of date. It cannot see any other missing name, so reviewers compare the line with the output of `find_credits.py`.
+- Look for authors in every place that has them: the changelog and the credits page of the other project, the commits, the pull request, and the comments in the code. If the code was ported from a third project, credit that one too.
+- For anything else you take over, such as a macro, a script or a list, add the author, the project and its license to `CREDITS.md` by hand. Check first that the license allows it in a GPL v3 project.
 
 ### Multiplayer and saved games
 
@@ -132,6 +139,7 @@ Put this list in the pull request:
 - [ ] Builds without new warnings
 - [ ] Both hook checks: no conflicts, shared and nearby hooks explained
 - [ ] Imports from Phobos are marked, and missing in the client package
+- [ ] Authors of code from other projects are in CREDITS.md
 - [ ] New files are in CnCNet-YR.vcxproj
 - [ ] Code format checked
 - [ ] Tested in the game with Ares, Phobos and the Spawner, or marked as untested

@@ -3,6 +3,7 @@
 
   python check_imports.py                    list the imports and say which ones have to go
   python check_imports.py --new              print the comment that a new import starts with
+  python check_imports.py --credits          copy the credits of the imports to CREDITS.md
   python check_imports.py --package FOLDER   use the DLLs in this folder, not the CnCNet YR client package
   python check_imports.py --todo FILE        also write the open tasks to FILE as Markdown, empty if there are none
 
@@ -23,13 +24,25 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "check-hooks"))
 
 import check_hooks  # noqa: E402
+import find_credits  # noqa: E402
 from check_hooks import IMPORTS, KNOWN, ROOT, SOURCE_FILES, UPSTREAM_PHOBOS, Unreadable  # noqa: E402
 
 MARKER = "TODO(phobos-import)"
 REPOSITORY = f"https://github.com/{os.environ.get('GITHUB_REPOSITORY', 'CnCRAZER/CnCNet-YR')}/blob/main/"
-FIELD = re.compile(r"\s*//\s*(Feature|Source|Missing in|Overlap):\s*(.*?)\s*\Z")
+FIELD = re.compile(r"\s*//\s*(Feature|Source|Credits|Missing in|Overlap):\s*(.*?)\s*\Z")
 SOURCE = re.compile(r"https://github\.com/Phobos-developers/Phobos/(pull/\d+|commit/[0-9a-f]{7,40})\Z")
 MISSING_IN = re.compile(r"Phobos (.+) \(([0-9a-f]{8})\)\Z")
+
+# The parts of the new comment that have to be filled in.
+TO_FILL_IN = re.compile(r"<(what it does|names)\b")
+# Credits have to name people. A line with nothing but these words does not.
+NOBODY = set("""a all and anonymous author authors by community contributor contributors credits developer developers
+                from its md n na nobody none of others phobos see tbd team the todo unknown upstream various""".split())
+AUTHOR = re.compile(r"(?:(?:^[\s/*]*|//.*?\b)(?:Authors?|Credits?)\s*:|[@\\]authors?\b\s*:?)\s*(.+?)\s*(?:\*/)?\s*\Z",
+                    re.IGNORECASE)
+COPYRIGHT = re.compile(r"\bCopyright\b\s*(?:\([cC]\)|\u00a9)?[\d\s+,\u2013-]*(?:present)?[\s,]*(?:All )?(.+?)[\s.]*\Z")
+CREDITS = ROOT / "CREDITS.md"
+CREDITS_LIST = re.compile(r"(?<=<!-- imports -->\n).*?(?=<!-- end of imports -->)", re.DOTALL)
 
 # Every one of the DLLs has its own startup hook with this name and address.
 STARTUP_HOOK = (0x7CD810, "ExeRun")
@@ -49,6 +62,7 @@ class Import(NamedTuple):
     path: str
     feature: str
     source: str
+    credits: str
     version: str
     build: str
     overlap: str  # why an older form of the same hook may run next to the import, usually empty
@@ -95,6 +109,7 @@ def new_marker(package):
         f"// {MARKER}: Remove when the CnCNet YR client package ships a Phobos with this feature.",
         "// Feature: <what it does, in a few words>",
         "// Source: https://github.com/Phobos-developers/Phobos/pull/<number>",
+        "// Credits: <names, as find_credits.py prints them>",
         f"// Missing in: {package}",
     ])
 
@@ -111,15 +126,31 @@ def read_marker(lines, at):
         match = FIELD.match(line)
         if not match:
             break
-        fields[match.group(1)] = match.group(2)
-    if not fields.get("Feature") or "<" in fields["Feature"]:
+        name, text = match.groups()
+        fields[name] = f"{fields[name]}; {text}" if name == "Credits" and name in fields else text
+    if not fields.get("Feature") or TO_FILL_IN.match(fields["Feature"]):
         raise Unreadable("the 'Feature' line is missing or not filled in")
     if not SOURCE.match(fields.get("Source", "")):
         raise Unreadable("the 'Source' line must link to a pull request or commit of Phobos-developers/Phobos")
+    credits = fields.get("Credits", "")
+    words = re.findall(r"[^\W_]+", re.sub(r"https?://[^\s)]*", "", credits).casefold())
+    if TO_FILL_IN.search(credits) or NOBODY.issuperset(words):
+        raise Unreadable("the 'Credits' line must name the authors, find_credits.py lists them")
+    if "\ufffd" in fields["Feature"] + credits:
+        raise Unreadable("the file has to be saved as UTF-8")
     missing_in = MISSING_IN.match(fields.get("Missing in", ""))
     if not missing_in:
         raise Unreadable("the 'Missing in' line must be as --new prints it")
-    return fields["Feature"], fields["Source"], *missing_in.groups(), fields.get("Overlap", "")
+    return fields["Feature"], fields["Source"], credits, *missing_in.groups(), fields.get("Overlap", "")
+
+
+def uncredited(credits, comments):
+    """The authors named in the comments of an import that its 'Credits' line leaves out."""
+    for where, line in comments:
+        match = AUTHOR.search(line) or COPYRIGHT.search(line)
+        for name in find_credits.split_names(match.group(1)) if match else ():
+            if find_credits.key(name) not in find_credits.key(credits):
+                yield f"{where}: names {name}, who is missing in the 'Credits' line of the import"
 
 
 def read_imports(package):
@@ -127,7 +158,7 @@ def read_imports(package):
     entries = check_hooks.scan_source(ROOT / "src", unread)
     # Patches with a computed address are normal in Phobos, which also patches Ares.dll. Hooks have to be readable.
     problems = [problem for problem in unread if problem.startswith(IMPORTS) and ": DEFINE_HOOK" in problem]
-    markers, code = {}, {}
+    markers, comments, code = {}, {}, {}
 
     for file in sorted((ROOT / "src").rglob("*")):
         if file.suffix.lower() not in SOURCE_FILES:
@@ -137,6 +168,8 @@ def read_imports(package):
         found = [(path, lines, index) for index, line in enumerate(lines) if MARKER in line]
         if path.startswith(IMPORTS):
             markers.setdefault(unit_of(path), []).extend(found)
+            comments.setdefault(unit_of(path), []).extend(
+                (f"{path}:{number}", line) for number, line in enumerate(lines, 1))
         elif found:
             problems.append(f"{path}: imports belong in {IMPORTS}, each in its own file or folder")
 
@@ -161,8 +194,21 @@ def read_imports(package):
         except Unreadable as problem:
             problems.append(f"{path}: {problem}")
             continue
-        imports.append(Import(unit if unit.endswith("/") else path, *fields, tuple(code.get(unit, ()))))
+        item = Import(unit if unit.endswith("/") else path, *fields, tuple(code.get(unit, ())))
+        problems += uncredited(item.credits, comments[unit])
+        imports.append(item)
     return imports, problems
+
+
+def credits_page(imports):
+    """CREDITS.md as it should be."""
+    page = CREDITS.read_text(encoding="utf-8")
+    if not CREDITS_LIST.search(page):
+        raise Unreadable("CREDITS.md has lost the two comments around the list of imports")
+    rows = [f"- **{item.feature}** ([source]({item.source})) - {item.credits}\n"
+            for item in sorted(imports, key=lambda item: item.feature.casefold())]
+    text = "\n" + ("".join(rows) or "Nothing is imported at the moment.\n") + "\n"
+    return CREDITS_LIST.sub(lambda _: text, page)
 
 
 def judge(item, package):
@@ -173,8 +219,8 @@ def judge(item, package):
     if item.build != package.build:
         if in_phobos and not item.overlap:
             return "REMOVE", f"Phobos now has {in_phobos}. Confirm that this is the feature and delete the import."
-        return "CHECK", (f"The client package went from Phobos {item.version} ({item.build}) to {package}. Its hooks do "
-                         "not show whether the feature came with it, so look it up in the source of that version.")
+        return "CHECK", (f"The client package went from Phobos {item.version} ({item.build}) to {package}. Its hooks "
+                         "do not show whether the feature came with it, so look it up in the source of that version.")
     if item.overlap:
         return "WAITING", f"Missing in {package}. Overlap: {item.overlap}"
     if in_phobos:
@@ -212,8 +258,11 @@ def todo_list(results, problems, package):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--new", action="store_true", help="print the comment for a new import")
+    parser.add_argument("--credits", action="store_true", help="copy the credits of the imports to CREDITS.md")
     parser.add_argument("--package", metavar="FOLDER", help="folder with the Phobos.dll and CnCNet-Spawner.dll to use")
     parser.add_argument("--todo", metavar="FILE", help="write the open tasks to FILE")
     options = parser.parse_args()
@@ -224,6 +273,13 @@ def main():
             print(new_marker(package))
             return 0
         imports, problems = read_imports(package)
+        # With an unreadable import the list would come out too short.
+        if not problems and credits_page(imports) != CREDITS.read_text(encoding="utf-8"):
+            if options.credits:
+                CREDITS.write_text(credits_page(imports), encoding="utf-8")
+                print("Updated CREDITS.md")
+            else:
+                problems.append("CREDITS.md: differs from the credits of the imports, run check_imports.py --credits")
     except (Unreadable, OSError) as problem:
         print(f"error: {problem}", file=sys.stderr)
         return 2
