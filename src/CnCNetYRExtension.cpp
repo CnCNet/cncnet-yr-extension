@@ -1,13 +1,13 @@
-#include "CnCNetYR.h"
-#include "CnCNetYR.version.h"
+#include "CnCNetYRExtension.h"
+#include "CnCNetYRExtension.version.h"
 
 #include <Utilities/Debug.h>
 #include <Utilities/Macro.h>
 #include <Utilities/Patch.h>
 
-HMODULE CnCNetYR::hInstance = nullptr;
+HMODULE CnCNetYRExtension::hInstance = nullptr;
 
-void CnCNetYR::ExeRun()
+void CnCNetYRExtension::ExeRun()
 {
 	Patch::ApplyStatic();
 }
@@ -15,7 +15,7 @@ void CnCNetYR::ExeRun()
 BOOL APIENTRY DllMain(HMODULE hModule, DWORD dwReason, LPVOID lpReserved)
 {
 	if (dwReason == DLL_PROCESS_ATTACH)
-		CnCNetYR::hInstance = hModule;
+		CnCNetYRExtension::hInstance = hModule;
 
 	return TRUE;
 }
@@ -25,7 +25,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD dwReason, LPVOID lpReserved)
 
 DEFINE_HOOK(0x7CD810, ExeRun, 0x9)
 {
-	CnCNetYR::ExeRun();
+	CnCNetYRExtension::ExeRun();
 
 	return 0;
 }

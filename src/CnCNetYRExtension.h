@@ -1,7 +1,7 @@
 #pragma once
 #include <Windows.h>
 
-class CnCNetYR
+class CnCNetYRExtension
 {
 public:
 	static HMODULE hInstance;

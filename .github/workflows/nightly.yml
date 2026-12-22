@@ -24,4 +24,4 @@ jobs:
     - uses: ./.github/actions/build
       with:
         build-config: Nightly
-        artifact-name: CnCNet-YR-nightly-${{ steps.source.outputs.commit }}
+        artifact-name: CnCNet-YR-Extension-nightly-${{ steps.source.outputs.commit }}

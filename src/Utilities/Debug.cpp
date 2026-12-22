@@ -1,6 +1,6 @@
 #include "Debug.h"
 
-#include <CnCNetYR.version.h>
+#include <CnCNetYRExtension.version.h>
 
 #include <cstdarg>
 #include <cstdio>
