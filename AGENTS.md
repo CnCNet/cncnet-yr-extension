@@ -11,7 +11,7 @@ CnCNet-YR-Extension is a C++20 engine extension for Command & Conquer: Yuri's Re
 1. **Work next to the other DLLs.** Every change must run with Ares, Phobos and the CnCNet Spawner loaded. Run the hook check below for every hook or patch you add, move or remove.
 2. **Do not port code in, with two exceptions.** The repository started clean on purpose. Do not copy features from Ares, the Spawner or CnCNet-DLL-for-Ares.
    - A feature of upstream Phobos may be imported as long as the [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package) ships a Phobos without it. See [Imports from Phobos](#imports-from-phobos).
-   - Code that only CnCNet's own build of the Spawner has may move here if it does not build on the Spawner. See [Code from the spawner](#code-from-the-spawner).
+   - Code that only CnCNet's own build of the Spawner has may move here if it does not build on the Spawner and the maintainer agrees. See [Code from the spawner](#code-from-the-spawner).
 3. **Credit the authors.** Name the people behind everything that comes from another project in [CREDITS.md](CREDITS.md), and keep the copyright notices and author comments of their code. See [Credits](#credits).
 4. **Do not guess about the game.** Addresses, instruction boundaries, registers and stack offsets come from a disassembly of `gamemd.exe` 1.001 or from code that is known to work. If you have no disassembly, say which facts you could not verify.
 5. **Never commit game files**, such as `gamemd.exe`, MIX archives or disassembly databases.
@@ -42,10 +42,9 @@ There are no automated tests. A passing build does not show that a hook works, s
 | `src/New/` | New types and entities |
 | `src/Misc/` | Hooks that belong to no single class |
 | `src/PhobosImports/` | Features borrowed from a newer Phobos, one file or folder each |
-| `src/Perf/` | Speed-ups with the results of the code they replace, one file each |
 | `YRpp/` | Submodule, do not edit it here |
 
-Create the `Ext`, `New`, `Misc`, `PhobosImports` and `Perf` folders when they are first needed.
+Create the `Ext`, `New`, `Misc` and `PhobosImports` folders when they are first needed.
 
 - Add every new file to `CnCNet-YR-Extension.vcxproj`: `.cpp` under `<ClCompile>`, `.h` under `<ClInclude>`, with backslashes. A `.cpp` that is not listed is not compiled, and nothing warns you.
 - A YRpp update is its own pull request. Use the commit that Phobos uses, so that both see the same class layouts.
@@ -97,11 +96,11 @@ Read [the import-from-phobos skill](.agents/skills/import-from-phobos/SKILL.md) 
 
 ### Code from the spawner
 
-Players get a spawner built from the branch [`yr-build`](https://github.com/11EJDE11/yrpp-spawner/tree/yr-build) of 11EJDE11/yrpp-spawner. It has much that the public [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) lacks. What does not depend on the spawner moves here, so that the two get closer again.
+Players get a spawner built from the branch [`yr-build`](https://github.com/11EJDE11/yrpp-spawner/tree/yr-build) of 11EJDE11/yrpp-spawner. It has much that the public [CnCNet Spawner](https://github.com/CnCNet/yrpp-spawner) lacks. What does not depend on the spawner can move here when the maintainer agrees, so that the two get closer again.
 
 - Move only code that the public spawner lacks and that works without the spawner's own code. Anything built on a feature of the spawner, such as replays, spectator views, beacons or netcode, stays in the spawner entirely. Do not split such a feature between the two DLLs.
 - When upstream Phobos has the same feature, it is an import: take it from Phobos and not from the spawner. If that would need too much of Phobos, take the spawner's version, and credit its author as well.
-- The spawner keeps its copy until an update of the client package drops it. Until then both DLLs run the code, in either order. Check that this is safe: the first hook ends the chain, or doing the same thing twice changes nothing. If it is not, keep the code here switched off while the spawner has it, as `src/Perf/Perf.Detach.cpp` does.
+- The spawner keeps its copy until an update of the client package drops it. Until then both DLLs run the code, in either order. Check that this is safe: the first hook ends the chain, or doing the same thing twice changes nothing. If it is not, keep the code here switched off while the spawner has it.
 - Write `// TODO(spawner-copy): Delete <file> in the spawner, see SPAWNER-TODO.md.` at the top of the file and add an entry to [SPAWNER-TODO.md](SPAWNER-TODO.md).
 - Keep the copyright header of the file, and name its authors in [CREDITS.md](CREDITS.md) by hand.
 - Private code of the hardened spawner never comes here, and is not described here either.
