@@ -22,3 +22,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.ParasiteLocation.cpp`: a parasite that is on the map no longer moves with its victim. Now in `src/PhobosImports/ParasiteLocation.cpp`.
 - [ ] `Bugfixes.TunnelOwnerChange.cpp`: units that change their owner inside a tunnel no longer get stuck. Now in `src/PhobosImports/TunnelOwnerChange.cpp`.
 - [ ] `Bugfixes.WallUntargetable.cpp`: units stop firing at a wall that was destroyed indirectly. Now in `src/PhobosImports/WallUntargetable.cpp`.
+- [ ] `Bugfixes.WaveDrawing.cpp`, the eight patches: no crash when a sonic wave is drawn near the top of the screen. Now in `src/PhobosImports/SonicWaveMargin.cpp`.
