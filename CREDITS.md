@@ -14,6 +14,7 @@ Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used 
 - **Miners keep looking for ore when their field runs out** ([source](https://github.com/Phobos-developers/Phobos/pull/2157)) - TaranDahl
 - **No crash when a sonic wave is drawn near the top of the screen** ([source](https://github.com/Phobos-developers/Phobos/pull/2474)) - JerryDing07, NetsuNegi
 - **No crash when the firer of a wave is right above or below its target** ([source](https://github.com/Phobos-developers/Phobos/pull/2476)) - JerryDing07
+- **No sell cursor for a vehicle that overlaps a wall** ([source](https://github.com/Phobos-developers/Phobos/pull/2109)) - RAZER, Starkku
 - **The mouse cursor moves more than 60 times a second** ([source](https://github.com/Phobos-developers/Phobos/pull/1758)) - Fridge
 - **Units stop firing at a wall that was destroyed indirectly** ([source](https://github.com/Phobos-developers/Phobos/pull/1861)) - NetsuNegi, Noble Fish
 - **Units that change their owner inside a tunnel no longer get stuck** ([source](https://github.com/Phobos-developers/Phobos/pull/2238)) - NetsuNegi
