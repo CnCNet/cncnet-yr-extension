@@ -51,6 +51,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Units continue their planned route when one of its orders is refused (`src/Ext/Event/Hooks.RefusedPlannedOrder.cpp`)
   - Units without planned orders leave the list of route owners (`src/Misc/PlanningRouteOwners.cpp`)
   - A group acts on a click when the unit chosen to speak for it cannot (`src/Misc/GroupCellAction.cpp`)
+  - Freed slaves go to whoever destroyed their Slave Miner (`src/Misc/FreedSlavesOwner.cpp`)
 
 ## Code and files the project started with
 
