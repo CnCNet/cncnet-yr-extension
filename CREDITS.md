@@ -67,6 +67,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Faster terrain tiles (`src/Perf/Perf.TileBlit.cpp`)
   - Faster masked shadows (`src/Perf/Perf.VoxelShadowMask.cpp`)
   - Shadows of airborne vehicles stay cached (`src/Perf/Perf.VoxelShadowCache.cpp`)
+  - The depth of a unit is worked out once per frame (`src/Perf/Perf.ZAdjust.cpp`)
 
 ## Code and files the project started with
 
