@@ -56,3 +56,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 These files have the same path here. `Perf.cpp` starts `EmptyCells`, `Weapons`, `Detach`, `AStar` and `ThreatAllies`: delete their lines in `Perf.cpp` and `Perf.h` together with the file. When the public spawner gets one of the speed-ups, delete the file here instead.
 
 - [ ] `src/Perf/Perf.cpp` and `src/Perf/Perf.h`, except what starts `Perf.MapRevealer.cpp` and `ShroudTracker`: checks for the hooks of other DLLs. Do this last. `Perf.MapRevealer.cpp` stays in the spawner, because the spectator and replay views need it, and so does `Perf.CellShadow.cpp`, which the public spawner has too.
+- [ ] `src/Perf/Perf.EmptyCells.cpp`: target search skips empty cells.
