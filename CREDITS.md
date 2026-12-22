@@ -8,7 +8,7 @@ Features of a newer [Phobos](https://github.com/Phobos-developers/Phobos), used 
 
 <!-- imports -->
 
-Nothing is imported at the moment.
+- **The mouse cursor moves more than 60 times a second** ([source](https://github.com/Phobos-developers/Phobos/pull/1758)) - Fridge
 
 <!-- end of imports -->
 
