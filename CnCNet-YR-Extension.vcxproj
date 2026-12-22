@@ -21,6 +21,8 @@
   <ItemGroup>
     <!-- src -->
     <ClCompile Include="src\CnCNetYRExtension.cpp" />
+    <!-- src\Ext -->
+    <ClCompile Include="src\Ext\House\Hooks.AIEnemySelection.cpp" />
     <!-- src\PhobosImports -->
     <ClCompile Include="src\PhobosImports\AIAngerOnAllies.cpp" />
     <ClCompile Include="src\PhobosImports\ChronoshiftNoFreeCell.cpp" />

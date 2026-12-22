@@ -36,3 +36,7 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.ChronoNoRoom.cpp`: chronoshifted units stay where they are when there is no free cell. Now in `src/PhobosImports/ChronoshiftNoFreeCell.cpp`.
 - [ ] `Bugfixes.MirageInsignia.cpp`: no veterancy insignia on enemy units that are disguised as trees. Now in `src/PhobosImports/TreeDisguiseInsignia.cpp`.
 - [ ] `Bugfixes.DeployedInfantryDamage.cpp`: deployed infantry on slopes takes damage with Ares. Now in `src/PhobosImports/DeployedInfantryDamage.cpp`.
+
+## Bug fixes
+
+- [ ] `Bugfixes.AIEnemySelection.cpp`, the hooks 0x4FD538 and 0x4FD635: AI players pick the closest enemy. Now in `src/Ext/House/Hooks.AIEnemySelection.cpp`.
