@@ -49,6 +49,7 @@
     <ClCompile Include="src\Perf\Perf.VoxelShadowCache.cpp" />
     <ClCompile Include="src\Perf\Perf.VoxelShadowMask.cpp" />
     <ClCompile Include="src\Perf\Perf.Weapons.cpp" />
+    <ClCompile Include="src\Perf\Perf.ZAdjust.cpp" />
     <ClCompile Include="src\Perf\Perf.cpp" />
     <!-- src\PhobosImports -->
     <ClCompile Include="src\PhobosImports\AIAngerOnAllies.cpp" />
