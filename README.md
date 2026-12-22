@@ -55,7 +55,7 @@ Building manually
 
 ### Publishing a release
 
-Set the version in `src/CnCNetYR.version.h`, then publish a release on GitHub. The Release configuration is built and attached to it as a zip.
+Run `python .agents/skills/import-from-phobos/check_imports.py` to see whether an import has to go first. Set the version in `src/CnCNetYR.version.h`, then publish a release on GitHub. The Release configuration is built and attached to it as a zip.
 
 Contributing
 ------------
@@ -66,9 +66,14 @@ Ares, Phobos and the Spawner change the same game code, so check every new hook 
 
 ```
 python .agents/skills/check-hooks/check_hooks.py
+python .agents/skills/check-hooks/check_hooks.py --client-package
 ```
 
 The [check-hooks guide](.agents/skills/check-hooks/SKILL.md) explains the results.
+
+### Features from newer Phobos versions
+
+The [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package) decides which Phobos players get. A feature that upstream Phobos has and that version lacks may be imported here until the package catches up. Every import is marked with a TODO. GitHub compares them with the client package every day and opens an issue when it is time to remove them. The [import guide](.agents/skills/import-from-phobos/SKILL.md) has the details.
 
 Credits
 -------

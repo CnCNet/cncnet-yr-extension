@@ -1,0 +1,60 @@
+name: Phobos Imports
+
+# Compares the features we imported from Phobos with the DLLs in the CnCNet YR client package.
+# When the package has a feature itself, an issue lists the imports that have to go.
+
+on:
+  schedule:
+  - cron: '17 6 * * *'
+  push:
+    branches:
+    - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: phobos-imports-${{ github.event_name == 'pull_request' && github.ref || 'todo' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      with:
+        persist-credentials: false
+
+    - name: Check the imports
+      run: python3 .agents/skills/import-from-phobos/check_imports.py --todo "$RUNNER_TEMP/todo.md"
+
+    - name: Update the TODO issue
+      # Also after a failed check: one import with a wrong comment must not silence the others.
+      if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ISSUES: repos/${{ github.repository }}/issues
+        TITLE: 'TODO: Remove Phobos imports that the client package now ships'
+      run: |
+        todo="$RUNNER_TEMP/todo.md"
+        if [ ! -e "$todo" ]; then
+          echo 'The check could not read the client package, so the issue stays as it is'
+          exit 0
+        fi
+
+        numbers=$(gh api --paginate "$ISSUES?state=open&per_page=100" --jq '.[] | select(.pull_request == null and .title == env.TITLE) | .number')
+        number=${numbers%%$'\n'*}
+
+        if [ -s "$todo" ] && [ -n "$number" ]; then
+          gh api -X PATCH "$ISSUES/$number" -F body=@"$todo" --jq '"Updated " + .html_url'
+        elif [ -s "$todo" ]; then
+          gh api "$ISSUES" -f title="$TITLE" -F body=@"$todo" --jq '"Opened " + .html_url'
+        elif [ -n "$number" ]; then
+          gh api "$ISSUES/$number/comments" -f body='No imports are left to remove or check.' --silent
+          gh api -X PATCH "$ISSUES/$number" -f state=closed --jq '"Closed " + .html_url'
+        else
+          echo 'Nothing to do'
+        fi

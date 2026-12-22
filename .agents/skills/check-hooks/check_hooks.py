@@ -2,6 +2,7 @@
 """Check this project's hooks and patches against the other DLLs that modify gamemd.exe.
 
   python check_hooks.py                          compare src/ with the lists in known/
+  python check_hooks.py --client-package         compare with the DLLs in the CnCNet YR client package instead
   python check_hooks.py --against PATH [PATH ..] compare with these DLLs, game folders or source trees instead
   python check_hooks.py --update NAME PATH [..]  rebuild known/NAME.txt from DLLs, source trees or both
 
@@ -14,6 +15,8 @@ import re
 import struct
 import subprocess
 import sys
+import tempfile
+import urllib.request
 from pathlib import Path
 from typing import NamedTuple, Tuple
 
@@ -21,6 +24,14 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 KNOWN = HERE / "known"
 OWN_DLL = "CnCNet-YR.dll"
+
+# The DLLs that players get. The develop branch of the package becomes its next release.
+CLIENT_PACKAGE = "https://raw.githubusercontent.com/CnCNet/cncnet-yr-client-package/develop/package/"
+CLIENT_PACKAGE_DLLS = ("Ares.dll", "Phobos.dll", "CnCNet-Spawner.dll")
+
+# Features that are borrowed from a newer Phobos, see the import-from-phobos skill.
+IMPORTS = "src/PhobosImports/"
+UPSTREAM_PHOBOS = "phobos-develop"
 
 # Syringe writes a 5-byte jump at every hook, whatever size the hook declares.
 JUMP_SIZE = 5
@@ -297,6 +308,12 @@ def scan(path, problems):
     return scan_source(path, problems) if path.is_dir() or path.suffix.lower() in SOURCE_FILES else scan_dll(path)
 
 
+def fetch_client_package(folder, names=CLIENT_PACKAGE_DLLS):
+    for name in names:
+        with urllib.request.urlopen(CLIENT_PACKAGE + name, timeout=60) as response:
+            (Path(folder) / name).write_bytes(response.read())
+
+
 def read_list(path):
     entries = []
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -366,7 +383,9 @@ def compare(own, others, near):
 
     for index, mine in enumerate(own):
         rivals = [("this project", other) for other in own[index + 1:]]
-        rivals += [(source, other) for source, entries in others.items() for other in entries]
+        # An import is deleted before the newer Phobos that it came from is loaded.
+        rivals += [(source, other) for source, entries in others.items() for other in entries
+                   if not (source == UPSTREAM_PHOBOS and mine.where.startswith(IMPORTS))]
         partners = []
 
         for source, other in rivals:
@@ -434,8 +453,10 @@ def report(own, others, near, unread):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--against", nargs="+", metavar="PATH", help="DLLs, game folders or source trees")
-    parser.add_argument("--update", nargs="+", metavar=("NAME", "PATH"), help="rebuild known/NAME.txt")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--client-package", action="store_true", help="download and use the DLLs that players get")
+    mode.add_argument("--against", nargs="+", metavar="PATH", help="DLLs, game folders or source trees")
+    mode.add_argument("--update", nargs="+", metavar=("NAME", "PATH"), help="rebuild known/NAME.txt")
     parser.add_argument("--near", type=int, default=32, metavar="BYTES", help="distance for NEARBY (default 32)")
     options = parser.parse_args()
 
@@ -451,7 +472,12 @@ def main():
             return 0
 
         own = scan_source(ROOT / "src", unread)
-        others = load_others(options.against, problems)
+        if options.client_package:
+            with tempfile.TemporaryDirectory() as folder:
+                fetch_client_package(folder)
+                others = load_others([folder], problems)
+        else:
+            others = load_others(options.against, problems)
         if not others:
             raise Unreadable("found nothing to compare with")
     except (Unreadable, OSError) as problem:

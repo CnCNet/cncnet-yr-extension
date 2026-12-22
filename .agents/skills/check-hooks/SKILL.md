@@ -14,18 +14,20 @@ Look for what the other DLLs already do in the function you want to change. The 
 | List | Contents |
 | --- | --- |
 | `ares-3.0p1.txt` | Hooks of Ares 3.0p1 |
-| `phobos.txt` | Hooks and patches of Phobos, with the source file. Entries without a file are only in the release |
-| `spawner.txt` | Hooks and patches of the CnCNet Spawner, with the source file. The Hardened builds have more, see step 5 |
+| `phobos-0.4.0.2.txt` | Hooks and patches of the Phobos in the CnCNet YR client package, with the source file |
+| `phobos-develop.txt` | The same for the newest Phobos, which the package will get one day |
+| `spawner.txt` | Hooks and patches of the public CnCNet Spawner source, with the source file. Players get a build with many more, see step 5 |
 
-Search them for the function's name and for its address range. If another DLL already has the behavior you want, tell the maintainer instead of adding a second version of it.
+Search them for the function's name and for its address range. If another DLL already has the behavior you want, tell the maintainer instead of adding a second version of it. If only `phobos-develop.txt` has it, players do not have it yet: import it as the [import-from-phobos skill](../import-from-phobos/SKILL.md) describes, and do not write your own version.
 
 ## 2. Run the script
 
 ```
 python .agents/skills/check-hooks/check_hooks.py
+python .agents/skills/check-hooks/check_hooks.py --client-package
 ```
 
-It reads every hook and patch in `src/`. The exit code is 0 without conflicts, 1 with conflicts and 2 when something could not be read.
+It reads every hook and patch in `src/`. Run it both ways: the first compares with the lists, the second with the DLLs that players get, see step 5. The exit code is 0 without conflicts, 1 with conflicts and 2 when something could not be read.
 
 | Result | Meaning | What to do |
 | --- | --- | --- |
@@ -54,30 +56,34 @@ Check these by hand, and list the ones you could not check:
 - **Replaced functions.** A patch at the start of a function or in a vtable can replace the whole function. Hooks further down then never run.
 - **Computed addresses.** Phobos also patches `Ares.dll` itself. Those addresses are not in the lists.
 
-## 5. Check a real game folder
+## 5. The DLLs that players get
 
-The lists describe one version of each DLL, and they leave something out: the Hardened builds of the CnCNet Spawner contain hooks that are not in its public source. Before a change is released, check it against the DLLs that are really installed, with a Hardened Spawner among them:
+`--client-package` downloads `Ares.dll`, `Phobos.dll` and `CnCNet-Spawner.dll` from the `develop` branch of the [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package), which becomes its next release. This matters most for the Spawner: the package ships its own build, with more than twice the hooks of the public release.
+
+A DLL does not show the patches that it applies from code (`Patch::Apply_...`), nor source files. The lists do, so neither check replaces the other.
+
+To check any other set of DLLs, such as a mod with its own extensions:
 
 ```
 python .agents/skills/check-hooks/check_hooks.py --against "C:\Games\Yuri's Revenge"
 ```
 
-This also covers other extension DLLs in the folder. It does not see patches that a DLL applies from code (`Patch::Apply_...`), so run the normal check as well.
-
-Do not add the hooks of the Hardened builds to the lists. CnCNet hides them on purpose.
+The shipped Spawner also has hooks with scrambled names. CnCNet hides those on purpose, so do not add them to the lists.
 
 ## 6. Update the lists
 
-Rebuild a list when that DLL gets a new release, in a commit of its own. Clone the official repositories next to this one, and name a downloaded DLL after its version:
+Rebuild a list when that DLL gets a new release, in a commit of its own. Clone the official repositories next to this one:
 
 ```
-python .agents/skills/check-hooks/check_hooks.py --update phobos ../Phobos ../Phobos-v0.5-alpha3.dll
+python .agents/skills/check-hooks/check_hooks.py --update phobos-develop ../Phobos
 python .agents/skills/check-hooks/check_hooks.py --update spawner ../yrpp-spawner
 python .agents/skills/check-hooks/check_hooks.py --update ares-3.0p1 ../Ares.dll
 ```
+
+When the client package gets a new Phobos, check out the tag of that version, build a list with its version in the name and delete the old `phobos-<version>.txt`.
 
 Several paths are merged into one list. Source code gives more than a DLL: it includes patches that are applied from code, and hooks inside `#if` blocks that were not built. Then run the check again, because old hooks may now conflict.
 
 ## 7. Report
 
-In the pull request, give the last line of the script's output. For each new or moved hook, add its address, what else is at or near it and why both still work. Name what you could not verify.
+In the pull request, give the last line of the output of both commands. For each new or moved hook, add its address, what else is at or near it and why both still work. Name what you could not verify.

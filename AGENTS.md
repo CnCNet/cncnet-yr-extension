@@ -9,7 +9,7 @@ CnCNet-YR is a C++20 engine extension for Command & Conquer: Yuri's Revenge. It 
 ## Ground rules
 
 1. **Work next to the other DLLs.** Every change must run with Ares, Phobos and the CnCNet Spawner loaded. Run the hook check below for every hook or patch you add, move or remove.
-2. **Do not port code in.** The repository starts clean on purpose. Do not copy features from Phobos, the Spawner, Ares or CnCNet-DLL-for-Ares unless the maintainer asks for that feature.
+2. **Do not port code in, with one exception.** The repository starts clean on purpose. Do not copy features from Ares, the Spawner or CnCNet-DLL-for-Ares. A feature of upstream Phobos may be imported as long as the [CnCNet YR client package](https://github.com/CnCNet/cncnet-yr-client-package) ships a Phobos without it. See [Imports from Phobos](#imports-from-phobos).
 3. **Do not guess about the game.** Addresses, instruction boundaries, registers and stack offsets come from a disassembly of `gamemd.exe` 1.001 or from code that is known to work. If you have no disassembly, say which facts you could not verify.
 4. **Never commit game files**, such as `gamemd.exe`, MIX archives or disassembly databases.
 5. **Keep changes small.** One feature or fix per pull request, with no unrelated cleanup.
@@ -38,9 +38,10 @@ There are no automated tests. A passing build does not show that a hook works, s
 | `src/Ext/<ClassName>/` | Extensions of a game class: `Body.h`, `Body.cpp`, `Hooks.cpp` |
 | `src/New/` | New types and entities |
 | `src/Misc/` | Hooks that belong to no single class |
+| `src/PhobosImports/` | Features borrowed from a newer Phobos, one file or folder each |
 | `YRpp/` | Submodule, do not edit it here |
 
-Create the `Ext`, `New` and `Misc` folders when they are first needed.
+Create the `Ext`, `New`, `Misc` and `PhobosImports` folders when they are first needed.
 
 - Add every new file to `CnCNet-YR.vcxproj`: `.cpp` under `<ClCompile>`, `.h` under `<ClInclude>`, with backslashes. A `.cpp` that is not listed is not compiled, and nothing warns you.
 - A YRpp update is its own pull request. Use the commit that Phobos uses, so that both see the same class layouts.
@@ -72,14 +73,22 @@ DEFINE_HOOK(0x6FD0B0, TechnoClass_Update_Purpose, 0x6)
 
 ```
 python .agents/skills/check-hooks/check_hooks.py
+python .agents/skills/check-hooks/check_hooks.py --client-package
 ```
 
-This compares all hooks and patches in `src/` with those of Ares 3.0p1, Phobos and the Spawner. It needs Python 3.8 or newer and runs on any system. Read [the check-hooks skill](.agents/skills/check-hooks/SKILL.md) before you add a hook: it explains each result and what the script cannot see.
+The first command compares all hooks and patches in `src/` with lists made from the source code of Phobos and the Spawner and from Ares 3.0p1. The second downloads the DLLs of the CnCNet YR client package, which are the ones players get, and compares with those. Run both, because each sees changes that the other does not. The script needs Python 3.8 or newer and runs on any system. Read [the check-hooks skill](.agents/skills/check-hooks/SKILL.md) before you add a hook: it explains each result and what the script cannot see.
 
 - `CONFLICT` must be fixed before the pull request is merged.
 - `SHARED` is allowed when every hook at that address still gets its turn. SyringeEx calls them one after the other and stops at the first that does not return `0`. Do not rely on their order.
 - `NEARBY` and the other hooks in the same function have to be read. Another DLL may jump over your address.
-- Before a release, also run it with `--against "<game folder>"`. It then reads the installed DLLs, including the Hardened Spawner builds, whose extra hooks are in no list.
+
+### Imports from Phobos
+
+Read [the import-from-phobos skill](.agents/skills/import-from-phobos/SKILL.md) before you copy anything from Phobos. In short:
+
+- Each imported feature gets its own file or folder in `src/PhobosImports/`, and starts with a `TODO(phobos-import)` comment that names the feature, its source and the Phobos build it is missing in. `check_imports.py --new` prints that comment.
+- Keep the hook names, INI tags and behavior of Phobos. An import can only add to the shipped Phobos, not change what it does.
+- GitHub compares the imports with the client package every day. When the package has a feature itself, it opens an issue with the imports to remove. Treat that issue as work to do: tell the maintainer when you see it, and remove the imports in a pull request of their own.
 
 ### Multiplayer and saved games
 
@@ -121,7 +130,8 @@ Put this list in the pull request:
 
 ```
 - [ ] Builds without new warnings
-- [ ] Hook check: no conflicts, shared and nearby hooks explained
+- [ ] Both hook checks: no conflicts, shared and nearby hooks explained
+- [ ] Imports from Phobos are marked, and missing in the client package
 - [ ] New files are in CnCNet-YR.vcxproj
 - [ ] Code format checked
 - [ ] Tested in the game with Ares, Phobos and the Spawner, or marked as untested

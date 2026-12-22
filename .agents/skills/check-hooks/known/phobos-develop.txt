@@ -1,4 +1,4 @@
-# Hooks and patches of phobos, read from Phobos-developers/Phobos commit 3d9a202a2563a613469dbf1a4144c4a9d0b96e5e of 2026-12-22, Phobos-v0.5-alpha3.dll
+# Hooks and patches of phobos-develop, read from Phobos-developers/Phobos commit 3d9a202a2563a613469dbf1a4144c4a9d0b96e5e of 2026-12-22
 # Written by check_hooks.py --update. Columns: kind, address, size in bytes, name, source file.
 patch 0x40A55D 5   DEFINE_JUMP src/Utilities/Debug.cpp
 patch 0x40A5BC 5   DEFINE_JUMP src/Utilities/Debug.cpp
@@ -120,10 +120,8 @@ hook  0x4226F6 6   AnimClass_CTOR src/Ext/Anim/Body.cpp
 hook  0x42276D 6   AnimClass_CTOR_ClearD0 src/Ext/Anim/Body.cpp
 hook  0x422967 6   AnimClass_DTOR src/Ext/Anim/Body.cpp
 hook  0x422CD8 6   AnimClass_DrawIt_DrawOffset src/Ext/Anim/Hooks.cpp
-hook  0x422CD8 6   AnimClass_DrawIt_XDrawOffset
 hook  0x423061 6   AnimClass_DrawIt_Visibility src/Ext/Anim/Hooks.cpp
 hook  0x423122 6   AnimClass_DrawIt_DrawOffset src/Ext/Anim/Hooks.cpp
-hook  0x423122 6   AnimClass_DrawIt_XDrawOffset
 hook  0x423183 6   AnimClass_DrawIt_Translucency src/Ext/Anim/Hooks.cpp
 hook  0x4232BF 6   AnimClass_DrawIt_MakeInfantry src/Ext/Anim/Hooks.cpp
 hook  0x4232E2 6   AnimClass_DrawIt_AltPalette src/Ext/Anim/Hooks.cpp
@@ -132,7 +130,6 @@ hook  0x423420 6   AnimClass_Draw_TintColor src/Ext/Techno/Hooks.Tint.cpp
 hook  0x423654 5   AnimClass_DrawIt_Tiled_Interval src/Ext/Anim/Hooks.cpp
 hook  0x423660 5   AnimClass_DrawIt_Tiled_Center src/Ext/Anim/Hooks.cpp
 hook  0x4236F0 6   AnimClass_DrawIt_Tiled_Palette src/Ext/Anim/Hooks.cpp
-hook  0x423855 7   AnimClass_DrawIt_ShadowLocation
 hook  0x423855 8   AnimClass_DrawIt_ShadowLocation src/Ext/Anim/Hooks.cpp
 hook  0x423939 6   AnimClass_BounceAI_AttachedSystem src/Ext/Anim/Hooks.cpp
 hook  0x423B95 8   AnimClass_AI_Early src/Ext/Anim/Hooks.cpp
@@ -213,7 +210,6 @@ hook  0x43FCF9 6   TechnoClass_AI_TemporalTargetingMe_Fix src/Misc/Hooks.BugFixe
 hook  0x43FE69 10  BuildingClass_AI src/Ext/Building/Hooks.cpp
 hook  0x440045 6   BuildingClass_UpdateDelayedFiring_PrefiringMark1 src/Ext/Building/Hooks.cpp
 hook  0x4400F9 6   BuildingClass_AI_UpdateOverpower src/Ext/Building/Hooks.cpp
-hook  0x4400F9 7   BuildingClass_UpdateDelayedFiring_PrefiringMar2
 hook  0x4401BB 6   BuildingClass_AI_PickWithFreeDocks src/Ext/Building/Hooks.Production.cpp
 hook  0x4403D4 6   BuildingClass_AI_ChronoSparkle src/Ext/Building/Hooks.cpp
 hook  0x44043D 8   BuildingClass_AI_Temporaled_Chronosparkle_MuzzleFix src/Ext/BuildingType/Hooks.cpp
@@ -512,7 +508,6 @@ hook  0x4808FF 10  Sub_480630_BecomUntargetable src/Misc/Hooks.BugFixes.cpp
 hook  0x48092B 10  Sub_480630_BecomUntargetable src/Misc/Hooks.BugFixes.cpp
 hook  0x480952 10  Sub_480630_BecomUntargetable src/Misc/Hooks.BugFixes.cpp
 hook  0x480EA8 5   CellClass_DamageWall_AdjacentWallDamage src/Ext/Cell/Hooks.cpp
-hook  0x480EA8 7   CellClass_DamageWall_AdjacentWallDamage
 hook  0x480EF6 6   CellClass_DamageWall_BecomUntargetable src/Misc/Hooks.BugFixes.cpp
 hook  0x481778 6   CellClass_ScatterContent_Scatter src/Misc/Hooks.BugFixes.cpp
 hook  0x481BB8 6   CellClass_GoodieCheck_FreeMCV src/Misc/Hooks.Crates.cpp
@@ -683,7 +678,6 @@ hook  0x4CF8B1 6   FlyLocomotionClass_Draw_Point_NoWobbles src/Ext/Techno/Hooks.
 hook  0x4D4203 6   FootClass_MissionMove_EndCheckFix1 src/Misc/Hooks.BugFixes.cpp
 hook  0x4D4203 6   FootClass_Mission_Move_DisallowMoving src/Ext/Foot/Hooks.DisallowMoving.cpp
 hook  0x4D4221 6   FootClass_MissionMove_EndCheckFix2 src/Misc/Hooks.BugFixes.cpp
-hook  0x4D4B43 6   FootClass_Mission_Capture
 hook  0x4D4B43 6   InfantryClass_Mission_Capture src/Ext/Infantry/Hooks.cpp
 hook  0x4D4CD3 6   FootClass_Mission_Eaten_Grinding src/Ext/Building/Hooks.Grinding.cpp
 hook  0x4D5102 6   FootClass_ElectricAssultFix_SetWeaponType src/Misc/Hooks.BugFixes.cpp
@@ -842,7 +836,6 @@ hook  0x517A60 14  InfantryClass_CTOR src/Ext/Infantry/Body.cpp
 hook  0x517D57 6   InfantryClass_Init_Academy src/Ext/BuildingType/Hooks.Academy.cpp
 hook  0x517D69 6   TechnoClass_Init_InitialStrength src/Ext/Techno/Hooks.cpp
 hook  0x517F81 8   InfantryClass_DTOR src/Ext/Infantry/Body.cpp
-patch 0x517FF5 5   static_patch
 patch 0x518000 1   DEFINE_PATCH src/Misc/Hooks.BugFixes.cpp
 hook  0x518434 7   InfantryClass_ReceiveDamage_SkipDeathAnim src/Ext/Techno/Hooks.ReceiveDamage.cpp
 hook  0x518505 4   InfantryClass_ReceiveDamage_NotHuman src/Ext/Techno/Hooks.ReceiveDamage.cpp
@@ -1028,7 +1021,6 @@ hook  0x55F1F8 8   MPDebugPrint_CheckDrawFlag src/Misc/Hooks.UI.cpp
 hook  0x565BC0 6   MapClass_InitCells src/Ext/Cell/Body.cpp
 hook  0x5663FC 5   MapClass_SetMapDimensions_ReinitCell src/Ext/Cell/Body.cpp
 hook  0x566AB7 6   MapClass_SetMapDimensions_PostRestore src/Ext/Cell/Body.cpp
-hook  0x568432 8   MapClass_PlaceDown_0x0TerrainTypes
 hook  0x568432 8   MapClass_PlaceDown_TerrainFoundation src/Ext/TerrainType/Hooks.cpp
 hook  0x5684B1 6   MapClass_PlaceDown_BuildableTerrain src/Ext/BuildingType/Hooks.Placing.cpp
 hook  0x568862 8   MapClass_RemoveContentAt_TerrainFoundation src/Ext/TerrainType/Hooks.cpp
@@ -1094,7 +1086,6 @@ hook  0x62B8BC 6   ParticleClass_CTOR_CoordAdjust src/Ext/Techno/Hooks.WeaponEff
 patch 0x62BB0E 5   ParticleClass_Unlimbo_Wrapper src/Misc/Hooks.LightEffects.cpp
 hook  0x62BE30 0   ParticleClass_Gas_AI_DriftSpeed src/Ext/ParticleType/Hooks.cpp
 patch 0x62D672 5   DEFINE_JUMP src/Ext/Techno/Hooks.WeaponEffects.cpp
-hook  0x62D685 5   ParticleSystemClass_Fire_Coords
 hook  0x62E08B 7   ParticleSystemClass_DTOR_DetachAttachedSystem src/Ext/Anim/Hooks.cpp
 hook  0x62FA41 6   ParticleSystemClass_FireAI_TargetCoords src/Ext/Techno/Hooks.WeaponEffects.cpp
 hook  0x62FFBB 8   ParticleSystemClass_Load_OwnerHouse src/Misc/Hooks.BugFixes.cpp
@@ -1288,9 +1279,7 @@ hook  0x6A6EB1 6   SidebarClass_DrawIt_ProducingProgress src/Ext/Sidebar/Hooks.c
 hook  0x6A78F6 9   SidebarClass_Update_ToggleRepair src/Ext/House/Hooks.cpp
 hook  0x6A7AE1 6   SidebarClass_Update_RepairButton src/Ext/House/Hooks.cpp
 hook  0x6A8463 5   StripClass_OperatorLessThan_CameoPriority src/Misc/Hooks.UI.cpp
-hook  0x6A84DB 5   StripClass_OperatorLessThan_SortCameoByNameSW
 hook  0x6A84DB 6   StripClass_OperatorLessThan_SortCameoByNameSW src/Misc/Hooks.UI.cpp
-hook  0x6A86ED 5   StripClass_OperatorLessThan_SortCameoByNameTechno
 hook  0x6A86ED 6   StripClass_OperatorLessThan_SortCameoByNameTechno src/Misc/Hooks.UI.cpp
 patch 0x6A8D07 5   DEFINE_JUMP src/Ext/SWType/Hooks.cpp
 hook  0x6A8E34 7   StripClass_Update_AutoBuildBuildings src/Ext/BuildingType/Hooks.Placing.cpp
@@ -1564,9 +1553,7 @@ hook  0x6FD054 6   TechnoClass_RearmDelay_ForceFullDelay src/Ext/Techno/Hooks.Fi
 hook  0x6FD05E 7   TechnoClass_RearmDelay_BurstDelays src/Ext/Techno/Hooks.Firing.cpp
 hook  0x6FD0B5 6   TechnoClass_RearmDelay_ROF src/Ext/Techno/Hooks.Firing.cpp
 hook  0x6FD183 6   TechnoClass_RearmDelay_BuildingOccupyROFMult src/Ext/BuildingType/Hooks.cpp
-hook  0x6FD183 12  TechnoClass_RearmDelay_BuildingOccupyROFMult
 hook  0x6FD1C7 6   TechnoClass_RearmDelay_BuildingBunkerROFMult src/Ext/BuildingType/Hooks.cpp
-hook  0x6FD1C7 12  TechnoClass_RearmDelay_BuildingBunkerROFMult
 hook  0x6FD210 7   TechnoClass_LaserZap_SetTrackingContext src/Misc/Hooks.LaserDraw.cpp
 hook  0x6FD38D 7   TechnoClass_DrawSth_DrawToInvisoFlakScatterLocation src/Ext/Techno/Hooks.WeaponEffects.cpp
 hook  0x6FD3FD 5   TechnoClass_LaserZap_ZAdjust src/Misc/Hooks.LaserDraw.cpp
@@ -1575,7 +1562,6 @@ hook  0x6FD446 7   TechnoClass_LaserZap_Tracking src/Misc/Hooks.LaserDraw.cpp
 hook  0x6FD494 7   TechnoClass_FireEBolt_SetExtMap_AfterAres src/Ext/EBolt/Hooks.cpp
 hook  0x6FD4E4 9   TechnoClass_FireEBolt_Building_ClampPositive src/Ext/EBolt/Hooks.cpp
 hook  0x6FD4ED 6   TechnoClass_FireEBolt_ZAdjust src/Ext/EBolt/Hooks.cpp
-hook  0x6FD4ED 7   TechnoClass_FireEBolt_ZAdjust
 hook  0x6FD514 7   TechnoClass_DrawSth_DrawToInvisoFlakScatterLocation src/Ext/Techno/Hooks.WeaponEffects.cpp
 hook  0x6FD55F 5   TechnoClass_FireEBolt_ParticleSystem src/Ext/EBolt/Hooks.cpp
 hook  0x6FD5D6 6   TechnoClass_InitEBolt src/Ext/EBolt/Hooks.cpp
@@ -1589,9 +1575,7 @@ hook  0x6FDDCA 10  TechnoClass_Fire_Suicide src/Ext/WarheadType/Hooks.cpp
 hook  0x6FE19A 6   TechnoClass_FireAt_AreaFire src/Ext/Techno/Hooks.Firing.cpp
 hook  0x6FE352 8   TechnoClass_FirepowerMultiplier src/Ext/Techno/Hooks.cpp
 hook  0x6FE3F1 9   TechnoClass_FireAt_OccupyDamageBonus src/Ext/BuildingType/Hooks.cpp
-hook  0x6FE3F1 11  TechnoClass_FireAt_OccupyDamageBonus
 hook  0x6FE421 9   TechnoClass_FireAt_BunkerDamageBonus src/Ext/BuildingType/Hooks.cpp
-hook  0x6FE421 11  TechnoClass_FireAt_BunkerDamageBonus
 hook  0x6FE43B 8   TechnoClass_FireAt_OpenToppedDmgMult src/Ext/Techno/Hooks.Firing.cpp
 hook  0x6FE4A4 6   TechnoClass_FireAt_ChargeTurret1 src/Ext/Techno/Hooks.Firing.cpp
 hook  0x6FE562 6   TechnoClass_Fire_SetContext src/Ext/WarheadType/Hooks.cpp
@@ -1694,7 +1678,6 @@ hook  0x708AD0 6   TechnoClass_ShouldRetaliate_IronCurtain src/Ext/Techno/Hooks.
 hook  0x708AEB 6   TechnoClass_ReplaceArmorWithShields src/Ext/Techno/Hooks.cpp
 hook  0x708B0B 5   TechnoClass_AllowedToRetaliate_Nonprovocative src/Ext/WarheadType/Hooks.cpp
 hook  0x708FC0 5   TechnoClass_ResponseMove src/Ext/Techno/Hooks.cpp
-hook  0x708FC0 5   TechnoClass_ResponseMove_Pickup
 hook  0x7090A0 7   TechnoClass_VoiceAttack src/Ext/TechnoType/Hooks.MultiWeapon.cpp
 hook  0x7093F8 5   TechnoClass_709290_DeployWeapon src/Ext/Infantry/Hooks.cpp
 hook  0x70982C 8   TechnoClass_TargetAndEstimateDamage_TargetingDelay src/Ext/Techno/Hooks.Targeting.cpp
@@ -1842,7 +1825,6 @@ patch 0x72A16A 5   DEFINE_JUMP src/Misc/Hooks.BugFixes.cpp
 hook  0x72FCB5 5   InitSideRectangles_CenterBackground src/Ext/Sidebar/Hooks.cpp
 hook  0x730B09 5   DeployCommandClass_Execute_BuildingDeploy src/Ext/Building/Hooks.Unload.cpp
 hook  0x730D0F 6   ProcessDeployCommand_DeployFilter src/Ext/Techno/Hooks.Misc.cpp
-hook  0x730D0F 6   ProcessDeployCommand_LowDeployPriority
 hook  0x730D1F 5   ProcessDeployCommand_VoiceDeploy src/Ext/Techno/Hooks.Misc.cpp
 hook  0x730F71 10  EventClass_OutList_MakeRoom src/Ext/Event/Hooks.cpp
 hook  0x73188F 10  EventClass_OutList_MakeRoom src/Ext/Event/Hooks.cpp
@@ -1876,7 +1858,6 @@ hook  0x7368C6 6   UnitClass_Update_WeederMissionMove2 src/Misc/Hooks.VeinholeMo
 hook  0x736990 6   UnitClass_UpdateRotation_TurretFacing_EMP src/Ext/Unit/Hooks.Jumpjet.cpp
 patch 0x7369A5 5   DEFINE_JUMP src/Ext/Techno/Hooks.cpp
 hook  0x736B60 6   UnitClass_RotationAI_DisallowMoving src/Ext/Foot/Hooks.DisallowMoving.cpp
-hook  0x736B60 6   UnitClass_Rotation_AI_DisallowMoving
 hook  0x736BA3 6   UnitClass_UpdateRotation_TurretFacing_Jumpjet src/Ext/Unit/Hooks.Jumpjet.cpp
 hook  0x736E6E 9   UnitClass_UpdateFiring_OmniFireTurnToTarget src/Ext/Unit/Hooks.Jumpjet.cpp
 hook  0x736F61 6   UnitClass_UpdateFiring_FireUp src/Ext/Unit/Hooks.Firing.cpp
@@ -1894,7 +1875,6 @@ hook  0x737F6D 7   UnitClass_TakeDamage_Destroy src/Ext/Anim/Hooks.AnimCreateUni
 hook  0x737F80 6   UnitClass_ReceiveDamage_Cargo_SyncOwner src/Ext/Techno/Hooks.Transport.cpp
 hook  0x7384BD 6   UnitClass_ReceiveDamage_Nonprovocative src/Ext/WarheadType/Hooks.cpp
 hook  0x738807 8   UnitClass_Destroy_DestroyAnim src/Ext/Anim/Hooks.AnimCreateUnit.cpp
-hook  0x73891D 6   UnitClass_Active_Click_With_DisallowMoving
 patch 0x7389B1 5   DEFINE_JUMP src/Ext/Techno/Hooks.cpp
 hook  0x738A3E 5   UnitClass_EnterIdleMode_SubterraneanHarvester src/Ext/Unit/Hooks.Harvester.cpp
 hook  0x738B67 6   UnitClass_DefaultToGuardAreaModes src/Ext/Techno/Hooks.Misc.cpp
@@ -1972,31 +1952,23 @@ hook  0x7400B5 7   UnitClass_MouseOverObject_AmphibiousUnload src/Ext/Techno/Hoo
 hook  0x740134 0   UnitClass_WhatAction_Grinding src/Ext/Building/Hooks.Grinding.cpp
 hook  0x740375 5   UnitClass_MouseOverObject_NoQueueUpToEnter src/Ext/Techno/Hooks.Transport.cpp
 hook  0x74038F 6   UnitClass_WhatAction_ObjectClass_DisallowMoving_1 src/Ext/Foot/Hooks.DisallowMoving.cpp
-hook  0x74038F 6   UnitClass_What_Action_ObjectClass_DisallowMoving_1
 hook  0x7403B7 6   UnitClass_WhatAction_ObjectClass_DisallowMoving_2 src/Ext/Foot/Hooks.DisallowMoving.cpp
-hook  0x7403B7 6   UnitClass_What_Action_ObjectClass_DisallowMoving_2
 hook  0x740709 6   UnitClass_WhatAction_DisallowMoving_1 src/Ext/Foot/Hooks.DisallowMoving.cpp
-hook  0x740709 6   UnitClass_What_Action_DisallowMoving_1
 hook  0x740744 6   UnitClass_WhatAction_DisallowMoving_2 src/Ext/Foot/Hooks.DisallowMoving.cpp
-hook  0x740744 6   UnitClass_What_Action_DisallowMoving_2
 patch 0x740943 5   DEFINE_JUMP src/Ext/Unit/Hooks.Harvester.cpp
 hook  0x740949 6   UnitClass_Mission_Guard_SubterraneanHarvester src/Ext/Unit/Hooks.Harvester.cpp
 hook  0x740A11 6   UnitClass_Mission_Guard_AIAutoDeployMCV src/Ext/BuildingType/Hooks.Placing.cpp
-hook  0x740A93 6   UnitClass_Mission_Move_DisallowMoving
 hook  0x740C9C 7   UnitClass_GetUnloadDirection_CheckUnloadPosition src/Ext/Techno/Hooks.Transport.cpp
 hook  0x741050 6   UnitClass_CanFire_DeployToFire src/Misc/Hooks.BugFixes.cpp
 hook  0x7410BB 8   UnitClass_GetFireError_CheckFacingError src/Ext/Techno/Hooks.Misc.cpp
 hook  0x74132B 7   UnitClass_GetFireError_DisallowMoving src/Ext/Foot/Hooks.DisallowMoving.cpp
 patch 0x741406 5   DEFINE_JUMP src/Ext/Unit/Hooks.Firing.cpp
-hook  0x7414E0 10  UnitClass_ApproachTarget_DisallowMoving
-hook  0x7415A9 6   UnitClass_ApproachTarget_SetWeaponIndex
 hook  0x741941 6   UnitClass_OverrunSquare_TiltWhenCrushes src/Ext/Unit/Hooks.Crushing.cpp
 hook  0x741970 6   UnitClass_AssignDestination_SyncLog src/Misc/SyncLogging.cpp
 patch 0x741970 6   Apply_RAW src/Phobos.cpp
 hook  0x741A66 5   UnitClass_SetDestination_JJVehFix src/Misc/Hooks.BugFixes.cpp
 hook  0x741A96 6   UnitClass_SetDestination_ResetFiringFrame src/Ext/Unit/Hooks.Firing.cpp
 hook  0x741AA7 6   UnitClass_AssignDestination_DisallowMoving src/Ext/Foot/Hooks.DisallowMoving.cpp
-hook  0x741AA7 6   UnitClass_Assign_Destination_DisallowMoving
 hook  0x7424BD 6   UnitClass_AssignDestination_Weeder_Teleport src/Misc/Hooks.VeinholeMonster.cpp
 hook  0x74312A 5   UnitClass_SetDestination_ReplaceWithHarvestMission src/Ext/Unit/Hooks.Harvester.cpp
 hook  0x7431C9 7   FootClass_SelectAutoTarget_MultiWeapon src/Ext/TechnoType/Hooks.MultiWeapon.cpp
@@ -2004,7 +1976,6 @@ hook  0x7435DE 6   UnitClass_ReadFromINI_Follower1 src/Misc/Hooks.BugFixes.cpp
 hook  0x74364C 8   UnitClass_ReadFromINI_Follower2 src/Misc/Hooks.BugFixes.cpp
 hook  0x743664 6   UnitClass_ReadFromINI_Follower3 src/Misc/Hooks.BugFixes.cpp
 hook  0x743B4B 6   UnitClass_Scatter_DisallowMoving src/Ext/Foot/Hooks.DisallowMoving.cpp
-hook  0x744103 6   UnitClass_Mission_AreaGuard_DisallowMoving
 hook  0x7442AB 6   UnitClass_ReadyToNextMission_FallingDown src/Misc/Hooks.BugFixes.cpp
 hook  0x7442D6 6   FootClass_ReadyToNextMission_MovingCheck src/Misc/Hooks.BugFixes.cpp
 hook  0x74431F 6   UnitClass_ReadyToNextMission_HuntCheck src/Misc/Hooks.BugFixes.cpp
