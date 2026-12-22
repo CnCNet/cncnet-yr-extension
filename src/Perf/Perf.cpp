@@ -125,6 +125,7 @@ bool Perf::HookListed(const wchar_t* module, DWORD address, DWORD length, const 
 DEFINE_HOOK(0x6BD7CB, WinMain_PerfPatches, 0x5)
 {
 	Perf::EmptyCells::Apply();
+	Perf::Weapons::Apply();
 
 	return 0;
 }

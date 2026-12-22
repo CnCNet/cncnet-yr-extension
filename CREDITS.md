@@ -54,6 +54,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Freed slaves go to whoever destroyed their Slave Miner (`src/Misc/FreedSlavesOwner.cpp`)
   - Checks for the hooks of other DLLs (`src/Perf/Perf.cpp`)
   - Target search skips empty cells (`src/Perf/Perf.EmptyCells.cpp`)
+  - Weapon slots are read directly (`src/Perf/Perf.Weapons.cpp`)
 
 ## Code and files the project started with
 
