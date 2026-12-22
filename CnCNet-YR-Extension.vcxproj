@@ -42,6 +42,7 @@
     <ClCompile Include="src\Perf\Perf.FillRectTrans.cpp" />
     <ClCompile Include="src\Perf\Perf.HealthPips.cpp" />
     <ClCompile Include="src\Perf\Perf.LightRedraw.cpp" />
+    <ClCompile Include="src\Perf\Perf.LightRetint.cpp" />
     <ClCompile Include="src\Perf\Perf.ThreatAllies.cpp" />
     <ClCompile Include="src\Perf\Perf.Weapons.cpp" />
     <ClCompile Include="src\Perf\Perf.cpp" />
