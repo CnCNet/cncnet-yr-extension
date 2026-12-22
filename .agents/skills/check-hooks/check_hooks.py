@@ -33,6 +33,11 @@ CLIENT_PACKAGE_DLLS = ("Ares.dll", "Phobos.dll", "CnCNet-Spawner.dll")
 IMPORTS = "src/PhobosImports/"
 UPSTREAM_PHOBOS = "phobos-develop"
 
+# Code that moved here from the spawner, which still has its own copy of it. SPAWNER-TODO.md lists it.
+SPAWNER = "CnCNet-Spawner.dll"
+PUBLIC_SPAWNER = "spawner"
+SPAWNER_COPY = "TODO(spawner-copy)"
+
 # Syringe writes a 5-byte jump at every hook, whatever size the hook declares.
 JUMP_SIZE = 5
 
@@ -75,6 +80,11 @@ CALL = re.compile(r"\b(DEFINE_\w+|Patch::Apply_\w+)\s*(?:<([^<>]*)>)?\s*\(")
 STRING = re.compile(r'"((?:\\.|[^"\\])*)"')
 NUMBER = re.compile(r"(?:0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\Z")
 GAME_ADDRESS = re.compile(r"\b0[xX]0*([4-9A-Fa-f][0-9A-Fa-f]{5})\b")
+# A comment that says why a file changes the same bytes as another DLL: "Overlap: 0x517FF5 with Phobos, because ..."
+OVERLAP = re.compile(r"//\s*Overlap:\s*0[xX]0*([0-9A-Fa-f]+) with (?:the )?(?:CnCNet[ -])?(Ares|Phobos|spawner)\b",
+                     re.IGNORECASE)
+# The names of the hooks that CnCNet hides. No code that moved here has one.
+SCRAMBLED = re.compile(r"[0-9A-F]{32}\Z")
 
 
 class Entry(NamedTuple):
@@ -91,8 +101,20 @@ class Entry(NamedTuple):
         return self.address + (max(self.size, JUMP_SIZE) if self.kind == "hook" else self.size)
 
 
+class Notes(NamedTuple):
+    """What the comments of this project say about the code of the other DLLs."""
+    copied: frozenset  # files with code that the spawner still has as well
+    overlaps: frozenset  # (file, address, name of the other DLL) of the changes that overlap on purpose
+    public: frozenset  # hooks and patches of the public spawner, which are never a copy
+
+
 class Unreadable(Exception):
     pass
+
+
+def identity(entry):
+    """What makes a hook or patch the same one in another DLL. Patches have no name there."""
+    return entry.address, entry.name if entry.kind == "hook" else entry.size
 
 
 # ---------------------------------------------------------------- reading source code
@@ -262,6 +284,19 @@ def scan_source(folder, problems):
     return entries
 
 
+def read_notes(folder):
+    copied, overlaps = set(), set()
+    for path in folder.rglob("*"):
+        if path.suffix.lower() in SOURCE_FILES:
+            text = path.read_text(encoding="utf-8", errors="replace")
+            shown = path.relative_to(folder.parent).as_posix()
+            if SPAWNER_COPY in text:
+                copied.add(shown)
+            overlaps.update((shown, int(address, 16), dll.lower()) for address, dll in OVERLAP.findall(text))
+    public = map(identity, read_list(KNOWN / f"{PUBLIC_SPAWNER}.txt"))
+    return Notes(frozenset(copied), frozenset(overlaps), frozenset(public))
+
+
 # ---------------------------------------------------------------- reading DLLs and lists
 
 def scan_dll(path):
@@ -378,8 +413,23 @@ def describe(entry):
     return f"{text} ({entry.where})" if entry.where else text
 
 
-def compare(own, others, near):
-    conflicts, shared, nearby = [], [], []
+def is_copy(mine, other, notes):
+    """Whether this code of the spawner is what moved to our file. An import has the hook names of Phobos."""
+    file = mine.where.split(":")[0]
+    return (file in notes.copied and identity(other) not in notes.public and not SCRAMBLED.match(other.name)
+            and (mine.kind, mine.address, mine.size) == (other.kind, other.address, other.size)
+            and (mine.kind == "patch" or mine.name == other.name or file.startswith(IMPORTS)))
+
+
+def is_intended(mine, source, notes):
+    """Whether our file says why it overlaps this DLL."""
+    file = mine.where.split(":")[0]
+    return any((where, address) == (file, mine.address) and dll in source.lower()
+               for where, address, dll in notes.overlaps)
+
+
+def compare(own, others, near, notes):
+    conflicts, shared, nearby, copies, intended = [], [], [], [], []
 
     for index, mine in enumerate(own):
         rivals = [("this project", other) for other in own[index + 1:]]
@@ -391,9 +441,14 @@ def compare(own, others, near):
         for source, other in rivals:
             label = f"{source}: {describe(other)}"
             if mine.address < other.end and other.address < mine.end:
+                if source == SPAWNER and is_copy(mine, other, notes):
+                    copies.append((describe(mine), label))
+                    continue
                 if mine.kind == other.kind == "hook" and mine.address == other.address:
                     note = "" if mine.size == other.size else "  <- different size"
                     partners.append(label + note)
+                elif is_intended(mine, source, notes):
+                    intended.append((describe(mine), label))
                 else:
                     conflicts.append((describe(mine), "overlaps", label))
             elif source != "this project" and mine.address - near < other.end and other.address < mine.end + near:
@@ -406,10 +461,10 @@ def compare(own, others, near):
         if partners:
             shared.append((mine, partners))
 
-    return conflicts, shared, nearby
+    return conflicts, shared, nearby, copies, intended
 
 
-def report(own, others, near, unread):
+def report(own, others, near, unread, notes):
     def counts(entries):
         hooks = sum(entry.kind == "hook" for entry in entries)
         return f"{hooks} hooks, {len(entries) - hooks} patches"
@@ -418,10 +473,13 @@ def report(own, others, near, unread):
     for source, entries in others.items():
         print(f"  against {source}: {counts(entries)}")
 
-    conflicts, shared, nearby = compare(own, others, near)
+    conflicts, shared, nearby, copies, intended = compare(own, others, near, notes)
 
     for mine, relation, other in conflicts:
         print(f"\nCONFLICT  {mine}\n    {relation}\n    {other}")
+
+    for mine, other in intended:
+        print(f"\nOVERLAP   {mine}\n    on purpose, the Overlap line in its file says why\n    {other}")
 
     for mine, partners in shared:
         print(f"\nSHARED    {describe(mine)}")
@@ -432,6 +490,11 @@ def report(own, others, near, unread):
         else:
             print(f"    Our hook returns: {', '.join(mine.returns) or 'unknown'}. "
                   "Anything but 0 skips the hooks that run after it.")
+
+    if copies:
+        print("\nCOPY      the spawner still has this code as well, see SPAWNER-TODO.md")
+        for mine, other in copies:
+            print(f"    {mine}\n        {other}")
 
     if nearby:
         print(f"\nNEARBY    within {near} bytes, read these to see if they jump over our code")
@@ -447,7 +510,12 @@ def report(own, others, near, unread):
         for problem in unread:
             print(f"    {problem}")
 
-    print(f"\n{len(conflicts)} conflicts, {len(shared)} shared addresses, {len(nearby)} nearby, {len(unread)} not checked")
+    summary = [f"{len(conflicts)} conflicts", f"{len(shared)} shared addresses", f"{len(nearby)} nearby"]
+    if copies:
+        summary.append(f"{len(copies)} copies in the spawner")
+    if intended:
+        summary.append(f"{len(intended)} intended overlaps")
+    print("\n" + ", ".join([*summary, f"{len(unread)} not checked"]))
     return 1 if conflicts else 2 if unread else 0
 
 
@@ -472,6 +540,7 @@ def main():
             return 0
 
         own = scan_source(ROOT / "src", unread)
+        notes = read_notes(ROOT / "src")
         if options.client_package:
             with tempfile.TemporaryDirectory() as folder:
                 fetch_client_package(folder)
@@ -486,7 +555,7 @@ def main():
 
     if problems:
         print(f"{len(problems)} entries of the other projects have computed addresses and are not compared")
-    return report(own, others, options.near, unread)
+    return report(own, others, options.near, unread, notes)
 
 
 if __name__ == "__main__":

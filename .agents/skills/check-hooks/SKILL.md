@@ -33,6 +33,8 @@ It reads every hook and patch in `src/`. Run it both ways: the first compares wi
 | --- | --- | --- |
 | `CONFLICT ... overlaps` | Two changes write to the same bytes | Move the hook to other instructions. Replace a patch with a hook if the other DLL hooks that address |
 | `CONFLICT ... may jump to` | The hook can jump into the middle of bytes that another DLL replaced | Return to the start of that hook or past its end. If the address is not a return address, say so in the pull request |
+| `OVERLAP` | A conflict that is meant to be there. A comment in the file names the address of our hook or patch and the other DLL: `// Overlap: 0x517FF5 with Phobos, because ...` | Read the reason. A new one needs the agreement of the maintainer |
+| `COPY` | The code moved here from the spawner, which still has it as well, at the same address and with the same size. The file has a `TODO(spawner-copy)` comment | Nothing for a hook with the same name. Patches have no name in a DLL, and the hooks of an import have other names in the spawner, so compare a new line of these with the spawner's file. [SPAWNER-TODO.md](../../../SPAWNER-TODO.md) says when the spawner can drop it |
 | `SHARED` | Several DLLs hook the same address | See step 3 |
 | `NEARBY` | Another DLL changes code within 32 bytes | See step 4 |
 | `NOT CHECKED` | The address or size is not a plain number | Write it as a number, or check it by hand |
@@ -44,6 +46,7 @@ SyringeEx calls the hooks at an address one after the other. The first that does
 - Our hook must return `0` whenever the other hooks still have work to do.
 - Read the other hook. If it can return an address, ours is skipped in that case whenever it runs later. Pick another address if that matters.
 - If the other hook changes a register or stack value that ours reads, or the reverse, pick another address.
+- If ours has to replace the other hook, only one order works. Say so in the file and in the pull request, and get the agreement of the maintainer.
 - `<- different size` means the DLLs disagree about how many bytes are covered. SyringeEx uses the largest size. Check in the disassembly that both sizes end on an instruction boundary.
 
 ## 4. What the script cannot see
@@ -68,7 +71,7 @@ To check any other set of DLLs, such as a mod with its own extensions:
 python .agents/skills/check-hooks/check_hooks.py --against "C:\Games\Yuri's Revenge"
 ```
 
-The shipped Spawner also has hooks with scrambled names. CnCNet hides those on purpose, so do not add them to the lists.
+The shipped Spawner also has hooks with scrambled names. CnCNet hides those on purpose, so do not add them to the lists and do not explain them in the pull request. Only make sure that your hook does not cover their address.
 
 ## 6. Update the lists
 

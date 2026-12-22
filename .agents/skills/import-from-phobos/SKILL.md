@@ -13,7 +13,7 @@ All of these must be true:
 
 - The code is merged in [Phobos-developers/Phobos](https://github.com/Phobos-developers/Phobos). Open pull requests, forks and other projects do not count.
 - The Phobos in the client package does not have the feature. `python .agents/skills/import-from-phobos/check_imports.py` prints that version. Look at the Phobos source and changelog of that version, not only at the newest documentation. Get it with `git -C ../Phobos fetch --no-tags https://github.com/Phobos-developers/Phobos tag v0.4.0.2` and read files with `git -C ../Phobos show v0.4.0.2:<path>`, both with the number that the script prints.
-- The CnCNet Spawner in the client package does not have it either. It contains some fixes from newer Phobos versions.
+- The CnCNet Spawner in the client package does not have it either. It contains some fixes from newer Phobos versions. An import may take the place of such a fix: then add the `TODO(spawner-copy)` line and the entry in [SPAWNER-TODO.md](../../../SPAWNER-TODO.md), see [Code from the spawner](../../../AGENTS.md#code-from-the-spawner).
 - The feature only adds code. The Phobos in the client package keeps running next to the import, so a change that edits or removes one of its hooks or patches usually has no effect, or both versions run. Ask the maintainer about those.
 - The feature does not need so much of Phobos around it that half of Phobos comes along. If it does, ask the maintainer first.
 
@@ -36,7 +36,7 @@ All of these must be true:
 
    The code in brackets identifies the exact `Phobos.dll`. Different builds can have the same version number.
 
-   If the shipped Phobos already has one of the hooks in an older form, and the maintainer agreed to the import, add a line that says why both can run: `// Overlap: The old hook only draws, this one only counts`.
+   If the shipped Phobos already has one of the hooks in an older form, and the maintainer agreed to the import, add a line that says why both can run: `// Overlap: The old hook only draws, this one only counts`. When they change the same bytes, start the line with the address of our hook or patch and the other DLL, as in `// Overlap: 0x517FF5 with Phobos, because ...`. Then `check_hooks.py` lists it as `OVERLAP` instead of `CONFLICT`. A line about another DLL than Phobos goes right above the hook and not into this comment, because `check_imports.py` reads the line in this comment as a reason for Phobos.
 3. Find out who made it. Give the script an up-to-date clone of Phobos, the number of the pull request, and the numbers of later changes that you import with it:
 
    ```
@@ -71,8 +71,8 @@ python .agents/skills/check-hooks/check_hooks.py --client-package
 
 | Result | Meaning | What to do |
 | --- | --- | --- |
-| `WAITING` | The client package does not have the feature yet | Nothing |
-| `REMOVE` | The Phobos or the Spawner in the client package now has the same hooks or patches | Go to step 4 |
+| `WAITING` | The Phobos in the client package does not have the feature yet | Nothing |
+| `REMOVE` | The Phobos in the client package now has the same hooks or patches, or the Spawner has them and the import has no `TODO(spawner-copy)` line | Go to step 4 |
 | `CHECK` | The package has a newer Phobos, but its hooks do not show whether the feature came with it | Go to step 4 |
 | `PROBLEM` | An import has no correct comment, a name in its code is missing in its `Credits` line, `CREDITS.md` is out of date, the shipped Phobos already has the code, or code from Phobos sits outside `src/PhobosImports/` | Fix it. The pull request check fails until then |
 
@@ -82,10 +82,10 @@ A `CONFLICT` or `SHARED` result with a DLL of the client package at an address o
 
 ## 4. Remove an import
 
-GitHub runs the check every day and after every push to `main`. When the client package has a feature itself, or ships a newer Phobos, GitHub opens an issue that lists the imports to remove or check. It closes the issue when nothing is left.
+GitHub runs the check every day and after every push to `main`. When the Phobos in the client package has a feature itself, or is a newer one, GitHub opens an issue that lists the imports to remove or check. It closes the issue when nothing is left.
 
 1. Look up the feature in the source of the shipped version. Does it have the feature, with the same behavior?
-2. If it does, delete the files of the import and their lines in `CnCNet-YR-Extension.vcxproj`. Then run `check_imports.py --credits`, which takes it off `CREDITS.md`. Do not change anything else in that pull request. Released versions keep the credits in their own zip and tag.
+2. If it does, delete the files of the import and their lines in `CnCNet-YR-Extension.vcxproj`. Then run `check_imports.py --credits`, which takes it off `CREDITS.md`. If [SPAWNER-TODO.md](../../../SPAWNER-TODO.md) has an entry for it, keep the entry, because the spawner still has its copy, and write "Phobos has it now" instead of the path. Do not change anything else in that pull request. Released versions keep the credits in their own zip and tag.
 3. If it does not, keep the import and replace its `Missing in` line with the one that `check_imports.py --new` prints.
 4. Run the three commands from step 3.
 5. Release the DLL without the import together with the client package that has the feature. Until both are out, players have the feature twice or not at all.

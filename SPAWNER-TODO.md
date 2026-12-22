@@ -1,0 +1,20 @@
+# To remove from the spawner
+
+The features below moved here from the spawner that players get, the branch [`yr-build`](https://github.com/11EJDE11/yrpp-spawner/tree/yr-build) of 11EJDE11/yrpp-spawner. The spawner still has them too. This list says what it can drop.
+
+**When:** together with the first update of the client package that ships `CnCNet-YR-Extension.dll`, or later. Not earlier, and not without that DLL: many of these features change the game's logic, so a player who lacks them goes out of sync with the others.
+
+**Until then** both DLLs have the code, which is safe. Where both hook the same address, the spawner's hook runs first.
+
+**How:**
+
+1. Compare the spawner's file with the one here. A change made there after the move has to be copied here first.
+2. Delete what the entry names, and the helpers that only this code used. Files are in `src/Misc/` unless the entry says otherwise. When nothing is left in a file, delete it and its line in `Spawner.vcxproj`.
+3. Build the hardened configuration `Release-CnCNetYR-Hardened`, because the other ones leave out code that players get.
+4. When the client package ships that spawner, delete the entry here and the `TODO(spawner-copy)` line of its file.
+
+Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGENTS.md#code-from-the-spawner).
+
+## Imports from Phobos
+
+Nothing has moved yet.
