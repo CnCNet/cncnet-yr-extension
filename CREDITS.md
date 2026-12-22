@@ -45,6 +45,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - No reading past the end of short AI rules lists (`src/Ext/Rules/Hooks.AIDifficultyLists.cpp`)
   - Vehicles no longer blow up when a friendly unit walks at them (`src/Ext/Unit/Hooks.StuckCheckHeadOn.cpp`)
   - War factories are no longer blocked by a unit that got an order while leaving (`src/Ext/Unit/Hooks.WarFactoryTether.cpp`)
+  - Units keep their target when they drive onto a bridge (`src/Ext/Foot/Hooks.ApproachTargetBridge.cpp`)
 
 ## Code and files the project started with
 

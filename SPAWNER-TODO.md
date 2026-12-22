@@ -43,3 +43,4 @@ Code that builds on a feature of the spawner does not move, see [AGENTS.md](AGEN
 - [ ] `Bugfixes.AIDifficultyRules.cpp`: no reading past the end of short AI rules lists. Now in `src/Ext/Rules/Hooks.AIDifficultyLists.cpp`.
 - [ ] `Bugfixes.StuckCheckHeadOn.cpp`: vehicles no longer blow up when a friendly unit walks at them. Now in `src/Ext/Unit/Hooks.StuckCheckHeadOn.cpp`.
 - [ ] `Bugfixes.WarFactoryTether.cpp`: war factories are no longer blocked by a unit that got an order while leaving. Now in `src/Ext/Unit/Hooks.WarFactoryTether.cpp`. The spawner in the client package still lacks commit 27291530. Its hook runs first, so that part has no effect yet.
+- [ ] `Bugfixes.ApproachTargetBridge.cpp`: units keep their target when they drive onto a bridge. Now in `src/Ext/Foot/Hooks.ApproachTargetBridge.cpp`.
