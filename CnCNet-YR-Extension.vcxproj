@@ -22,6 +22,7 @@
     <!-- src -->
     <ClCompile Include="src\CnCNetYRExtension.cpp" />
     <!-- src\PhobosImports -->
+    <ClCompile Include="src\PhobosImports\MinersReturnFromGuard.cpp" />
     <ClCompile Include="src\PhobosImports\MouseInterval.cpp" />
     <ClCompile Include="src\PhobosImports\OffMapCrash.cpp" />
     <ClCompile Include="src\PhobosImports\ParasiteLocation.cpp" />
