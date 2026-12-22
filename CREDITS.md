@@ -64,6 +64,7 @@ Fixes and speed-ups from CnCNet's own build of the Spawner, the branch [`yr-buil
   - Only the lit area is redrawn when a light changes (`src/Perf/Perf.LightRedraw.cpp`)
   - Tile drawers are kept when a trigger changes the lighting (`src/Perf/Perf.LightRetint.cpp`)
   - Faster spotlights (`src/Perf/Perf.Spotlight.cpp`)
+  - Faster terrain tiles (`src/Perf/Perf.TileBlit.cpp`)
 
 ## Code and files the project started with
 
